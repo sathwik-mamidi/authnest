@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authorize - Authnest</title>
+  <link href="/css/tailwind.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-800">
+  <header class="bg-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+      <a href="/home" class="flex items-center space-x-2 hover:opacity-80 transition-opacity duration-200">
+        <img src="/user/images/authnest.png" alt="Authnest Logo" class="h-8 w-8 object-contain" />
+        <span class="font-bold text-xl text-gray-800">Authnest</span>
+      </a>
+      <div class="flex items-center space-x-4">
+        <a href="/settings" class="text-gray-600 hover:text-gray-800 transition-colors duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </a>
+        <button id="logout"
+          class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 px-4 rounded transition duration-300 ease-in-out">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div id="appInfoContainer" class="mb-6 text-center">
+      <p class="text-sm text-gray-600 mx-auto max-w-sm">
+        Authorize <span id="appName" class="font-semibold"></span> to access your email address and basic profile
+        information.
+        Before continuing, review <a id="appNameLink" class="text-blue-600 hover:underline"></a>'s
+        <span id="appPrivacyPolicy">privacy policy</span> and
+        <span id="appTerms">terms of service</span>.
+      </p>
+    </div>
+
+    <p id="errorMessage" class="mt-4 text-sm text-red-600 hidden text-center"></p>
+
+    <div id="emailAccountsList" class="mb-8 space-y-4"></div>
+
+    <div class="text-center">
+      <button id="addEmailBtn"
+        class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 px-6 rounded shadow-sm transition duration-300 ease-in-out">
+        Add Email
+      </button>
+    </div>
+  </main>
+
+  <!-- Add Email Modal -->
+  <div id="addEmailModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+    <div class="bg-white p-8 rounded-lg shadow-xl max-w-md w-full">
+      <h2 class="text-2xl font-bold mb-6 text-gray-800">Add Email to Your Account</h2>
+      <form id="addEmailForm">
+        <div class="mb-4">
+          <input type="email" id="emailField" name="email" required placeholder="Enter your email address"
+            class="w-full p-2 border rounded text-sm bg-white text-gray-800 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+        <div id="otpSection" class="mb-4 hidden">
+          <input type="text" id="otpField" name="otp" placeholder="Enter OTP"
+            class="w-full p-2 border rounded text-sm bg-white text-gray-800 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+        <button type="button" id="continueBtn"
+          class="w-full bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded text-sm font-semibold transition duration-300">
+          Continue
+        </button>
+      </form>
+      <p id="modalErrorMessage" class="mt-4 text-sm text-red-600 hidden"></p>
+      <div id="loadingIndicator" class="mt-4 text-sm text-gray-600 hidden">Processing...</div>
+    </div>
+  </div>
+
+  <!-- Profile Fields Modal -->
+  <div id="profileFieldsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+    <div class="bg-white p-8 rounded-lg shadow-xl max-w-md w-full">
+      <h2 class="text-2xl font-bold mb-2 text-gray-800">Additional Details Required</h2>
+      <p class="text-sm text-gray-600 mb-4">These details will be saved for future use across all apps.</p>
+      <form id="profileFieldsForm">
+        <div id="profileFieldsContainer"></div>
+        <button type="submit"
+          class="w-full bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded text-sm font-semibold transition duration-300 mt-4">
+          Submit
+        </button>
+      </form>
+      <p id="profileFieldsErrorMessage" class="mt-4 text-sm text-red-600 hidden"></p>
+    </div>
+  </div>
+
+  <footer class="bg-gray-100 text-gray-600 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col space-y-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-col space-y-4 sm:flex-row sm:items-center sm:space-y-0 sm:space-x-4">
+          <div class="flex items-center">
+            <img src="/user/images/authnest.png" alt="Authnest Logo" class="h-6 w-auto mr-2">
+            <span class="text-lg font-bold text-gray-800">Authnest</span>
+          </div>
+          <div class="flex space-x-3">
+            <a href="https://www.linkedin.com/company/authnest" class="text-gray-700 hover:text-gray-900">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </a>
+            <a href="https://x.com/authnest" class="text-gray-700 hover:text-gray-900">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a href="mailto:contact@authnest.com" class="text-gray-700 hover:text-gray-900">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="text-sm text-center sm:text-left">
+          &copy; 2024 Authnest. All rights reserved.
+        </div>
+        <div class="flex flex-wrap justify-center sm:justify-end space-x-4">
+          <a href="/policies/privacy-policy" class="text-sm hover:text-blue-600 transition-colors duration-300">Privacy
+            Policy</a>
+          <a href="/policies/terms-of-service" class="text-sm hover:text-blue-600 transition-colors duration-300">Terms
+            of Service</a>
+          <a href="/policies/cookie-policy" class="text-sm hover:text-blue-600 transition-colors duration-300">Cookie
+            Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const addEmailModal = document.getElementById('addEmailModal');
+      const addEmailBtn = document.getElementById('addEmailBtn');
+      const addEmailForm = document.getElementById('addEmailForm');
+      const continueBtn = document.getElementById('continueBtn');
+      const otpSection = document.getElementById('otpSection');
+      const errorMessage = document.getElementById('errorMessage');
+      const loadingIndicator = document.getElementById('loadingIndicator');
+      const emailField = document.getElementById('emailField');
+      const otpField = document.getElementById('otpField');
+      const logoutBtn = document.getElementById('logout');
+      const profileFieldsModal = document.getElementById('profileFieldsModal');
+      const profileFieldsForm = document.getElementById('profileFieldsForm');
+      const profileFieldsContainer = document.getElementById('profileFieldsContainer');
+      const profileFieldsErrorMessage = document.getElementById('profileFieldsErrorMessage');
+
+      const urlSearchParams = new URLSearchParams(window.location.search);
+      const requiredParams = ['client_id', 'redirect_uri', 'response_type'];
+      const missingParams = requiredParams.filter(param => !urlSearchParams.has(param));
+
+      if (missingParams.length > 0) {
+        showError(`Missing required parameters: ${missingParams.join(', ')}`);
+      } else {
+        getUserAccounts();
+      }
+
+      let otpRequested = false;
+      let currentEmailAccount = null;
+
+      addEmailBtn.addEventListener('click', () => {
+        addEmailModal.classList.remove('hidden');
+        addEmailModal.classList.add('flex');
+        // Focus on the email input after a short delay
+        setTimeout(() => {
+          emailField.focus();
+        }, 100);
+      });
+
+      addEmailModal.addEventListener('click', (e) => {
+        if (e.target === addEmailModal) {
+          closeAddEmailModal();
+        }
+      });
+
+      profileFieldsModal.addEventListener('click', (e) => {
+        if (e.target === profileFieldsModal) {
+          closeProfileFieldsModal();
+        }
+      });
+
+      function closeAddEmailModal() {
+        addEmailModal.classList.add('hidden');
+        addEmailModal.classList.remove('flex');
+        resetForm();
+      }
+
+      function closeProfileFieldsModal() {
+        profileFieldsModal.classList.add('hidden');
+        profileFieldsModal.classList.remove('flex');
+        profileFieldsErrorMessage.classList.add('hidden');
+        profileFieldsForm.reset(); // Add this to reset the form
+      }
+
+      function resetForm() {
+        addEmailForm.reset();
+        otpSection.classList.add('hidden');
+        errorMessage.classList.add('hidden');
+        otpRequested = false;
+      }
+
+      continueBtn.addEventListener("click", async () => {
+        if (!otpRequested) {
+          await requestOTP();
+        } else {
+          await verifyOTP();
+        }
+      });
+
+      otpField.addEventListener('input', () => {
+        if (otpField.value.length === 6) {
+          handleVerifyOTP(); // This function should handle OTP submission
+        }
+      });
+
+
+      async function requestOTP() {
+        const email = emailField.value;
+        showLoading(true);
+
+        try {
+          const response = await fetch("/api/user/otp/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email })
+          });
+
+          const responseData = await response.json();
+          if (responseData.success) {
+            otpSection.classList.remove('hidden');
+            otpRequested = true;
+            otpField.focus();
+          } else {
+            throw new Error(responseData.error || "An error occurred");
+          }
+        } catch (error) {
+          showError(error.message);
+        } finally {
+          showLoading(false);
+        }
+      }
+
+      async function verifyOTP() {
+        const email = emailField.value;
+        const otp = otpField.value;
+        showLoading(true);
+
+        try {
+          const response = await fetch("/api/user/otp/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, otp })
+          });
+
+          const responseData = await response.json();
+          if (responseData.success) {
+            closeAddEmailModal();
+            await getUserAccounts();
+          } else {
+            throw new Error(responseData.error || "Verification failed");
+          }
+        } catch (error) {
+          showError(error.message);
+        } finally {
+          showLoading(false);
+        }
+      }
+
+      async function getUserAccounts() {
+        try {
+          const clientId = urlSearchParams.get('client_id');
+          const redirectUri = urlSearchParams.get('redirect_uri');
+
+          if (!clientId || !redirectUri) {
+            showError("Missing client_id or redirect_uri");
+            return;
+          }
+
+          const [allowedEmailAccountsResponse, appInfoResponse] = await Promise.all([
+            fetch(`/api/user/allowed-email-accounts?clientId=${clientId}&redirectUri=${redirectUri}`),
+            fetch(`/api/app/info?clientId=${clientId}`)
+          ]);
+
+          const allowedEmailAccountsData = await allowedEmailAccountsResponse.json();
+          const appInfoData = await appInfoResponse.json();
+
+          if (!allowedEmailAccountsData.success || !allowedEmailAccountsData.data) {
+            throw new Error(allowedEmailAccountsData.error || "Failed to fetch email accounts");
+          }
+
+          if (!appInfoData.success || !appInfoData.data) {
+            throw new Error(appInfoData.error || "Failed to fetch app info");
+          }
+
+          const { allowedEmailAccounts } = allowedEmailAccountsData.data;
+          const { appInfo } = appInfoData.data;
+
+          populateAppInfo(appInfo);
+          populateEmailAccounts(allowedEmailAccounts);
+        } catch (error) {
+          console.error("Error in getUserAccounts:", error);
+          showError(error.message || "An unexpected error occurred");
+        }
+      }
+
+      function populateAppInfo(appInfo) {
+        const appNameElements = document.querySelectorAll('#appName, #appNameLink');
+        appNameElements.forEach(el => {
+          el.textContent = appInfo.name;
+        });
+
+        const appNameLink = document.getElementById('appNameLink');
+        if (isValidUrl(appInfo.homepage)) {
+          appNameLink.href = appInfo.homepage;
+        } else {
+          appNameLink.removeAttribute('href');
+        }
+
+        const privacyPolicyElement = document.getElementById('appPrivacyPolicy');
+        const termsElement = document.getElementById('appTerms');
+
+        if (isValidUrl(appInfo.privacyPolicy)) {
+          privacyPolicyElement.innerHTML = `<a href="${appInfo.privacyPolicy}" target="_blank" class="text-blue-600 hover:underline">privacy policy</a>`;
+        }
+
+        if (isValidUrl(appInfo.terms)) {
+          termsElement.innerHTML = `<a href="${appInfo.terms}" target="_blank" class="text-blue-600 hover:underline">terms of service</a>`;
+        }
+      }
+
+      function isValidUrl(string) {
+        try {
+          new URL(string);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function populateEmailAccounts(emailAccounts) {
+        const container = document.getElementById('emailAccountsList');
+        container.innerHTML = '';
+
+        emailAccounts.forEach(emailAccount => {
+          const emailDiv = document.createElement('div');
+          emailDiv.className = `p-6 bg-white rounded-lg shadow-md text-center transform transition duration-300 hover:-translate-y-1 hover:shadow-lg ${emailAccount.allowed ? 'cursor-pointer' : 'opacity-50 cursor-not-allowed'}`;
+
+          emailDiv.innerHTML = `
+            <p class="text-lg mb-2 font-semibold">${emailAccount.email}</p>
+            ${emailAccount.authorizedAt ? `<p class="text-xs text-gray-500 mt-2">Last logged in: ${timeAgo(emailAccount.authorizedAt)}</p>` : ''}
+            ${!emailAccount.allowed ? `<p class="text-sm text-red-500 mt-2">${emailAccount.reason}</p>` : ''}
+          `;
+
+          if (emailAccount.allowed) {
+            emailDiv.addEventListener('click', () => handleEmailSelection(emailAccount));
+          }
+
+          container.appendChild(emailDiv);
+        });
+      }
+
+      async function handleEmailSelection(emailAccount) {
+        currentEmailAccount = emailAccount;
+        const clientId = urlSearchParams.get('client_id');
+
+        try {
+          const response = await fetch(`/api/app/profile-fields?clientId=${clientId}`);
+          const data = await response.json();
+
+          if (!data.success) {
+            throw new Error(data.error || "Failed to fetch profile fields");
+          }
+
+          const { profileFields } = data.data;
+          const missingFields = profileFields.filter(field => !emailAccount[field.name]);
+
+          if (missingFields.length > 0) {
+            showProfileFieldsModal(missingFields);
+          } else {
+            authorizeEmail(emailAccount.email);
+          }
+        } catch (error) {
+          showError(error.message);
+        }
+      }
+
+      function showProfileFieldsModal(fields) {
+        profileFieldsContainer.innerHTML = '';
+
+        // Check if both first name and last name are present
+        const hasFirstName = fields.some(field => field.name === 'firstName');
+        const hasLastName = fields.some(field => field.name === 'lastName');
+
+        fields.forEach(field => {
+          // Skip 'fullName' field if both first name and last name are present
+          if (field.name === 'fullName' && hasFirstName && hasLastName) {
+            return;
+          }
+
+          const fieldDiv = document.createElement('div');
+          fieldDiv.className = 'mb-4';
+          fieldDiv.innerHTML = `
+          <label for="${field.name}" class="block text-sm font-medium text-gray-700">${field.label} *</label>
+          <input type="${field.type}" id="${field.name}" name="${field.name}" required
+            class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+        `;
+          profileFieldsContainer.appendChild(fieldDiv);
+        });
+
+        // Add last name field if it's not already present
+        if (hasFirstName && !hasLastName) {
+          const lastNameDiv = document.createElement('div');
+          lastNameDiv.className = 'mb-4';
+          lastNameDiv.innerHTML = `
+          <label for="lastName" class="block text-sm font-medium text-gray-700">Last Name *</label>
+          <input type="text" id="lastName" name="lastName" required
+            class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+        `;
+          profileFieldsContainer.appendChild(lastNameDiv);
+        }
+
+        profileFieldsModal.classList.remove('hidden');
+        profileFieldsModal.classList.add('flex');
+      }
+
+      profileFieldsForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // Check if all fields are filled
+        const formData = new FormData(profileFieldsForm);
+        let isValid = true;
+
+        for (let [, value] of formData.entries()) {
+          if (!value.trim()) {
+            isValid = false;
+            break;
+          }
+        }
+
+        if (!isValid) {
+          profileFieldsErrorMessage.textContent = "All fields are required. Please fill in all the details.";
+          profileFieldsErrorMessage.classList.remove('hidden');
+          return;
+        }
+
+        const updatedFields = Object.fromEntries(formData.entries());
+
+        // Combine firstName and lastName into fullName if both are present
+        if (updatedFields.firstName && updatedFields.lastName) {
+          updatedFields.fullName = `${updatedFields.firstName} ${updatedFields.lastName}`;
+        }
+
+        try {
+          const response = await fetch('/api/user/email-account/update-profile', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: currentEmailAccount.email,
+              profileFields: updatedFields
+            })
+          });
+
+          const result = await response.json();
+          if (result.success) {
+            profileFieldsModal.classList.add('hidden');
+            profileFieldsModal.classList.remove('flex');
+            authorizeEmail(currentEmailAccount.email);
+          } else {
+            throw new Error(result.error || "Failed to update profile");
+          }
+        } catch (error) {
+          profileFieldsErrorMessage.textContent = error.message;
+          profileFieldsErrorMessage.classList.remove('hidden');
+        }
+      });
+      async function authorizeEmail(userSelectedEmailId) {
+        const clientId = urlSearchParams.get('client_id');
+        const redirectUri = urlSearchParams.get('redirect_uri');
+        const state = urlSearchParams.get('state');
+        const scope = urlSearchParams.get('scope');
+        const codeChallenge = urlSearchParams.get('code_challenge');
+        const codeChallengeMethod = urlSearchParams.get('code_challenge_method');
+        const nonce = urlSearchParams.get('nonce');
+
+        const payload = {
+          response_type: 'code',
+          client_id: clientId,
+          redirect_uri: redirectUri,
+          state,
+          scope,
+          code_challenge: codeChallenge,
+          code_challenge_method: codeChallengeMethod,
+          nonce,
+          userSelectedEmailId
+        };
+
+        try {
+          const response = await fetch('/api/oauth2/authorize', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+
+          const responseData = await response.json();
+          if (responseData.success) {
+            if (responseData.data.redirectUri) {
+              window.location.href = responseData.data.redirectUri;
+            } else {
+              throw new Error("No redirect URI provided");
+            }
+          } else {
+            throw new Error(responseData.error || "Authorization failed");
+          }
+        } catch (error) {
+          console.error(error);
+          showError(error.message);
+        }
+      }
+
+      logoutBtn.addEventListener('click', handleLogout);
+
+      async function handleLogout() {
+        try {
+          const response = await fetch('/api/logout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ logoutType: 'current' })
+          });
+          const data = await response.json();
+          if (data.success) {
+            window.location.href = '/';
+          } else {
+            throw new Error(data.error || "Logout failed");
+          }
+        } catch (error) {
+          console.error(error);
+          showError("Logout failed. Please try again.");
+        }
+      }
+
+
+      function showError(message) {
+        console.error(message); // Log the error for debugging
+        errorMessage.textContent = message && typeof message === 'string' ? message : "An unexpected error occurred";
+        errorMessage.classList.remove('hidden');
+      }
+
+
+      function showLoading(isLoading) {
+        loadingIndicator.classList.toggle('hidden', !isLoading);
+        continueBtn.disabled = isLoading;
+        emailField.disabled = isLoading; // Disable input fields during loading
+        otpField.disabled = isLoading;
+      }
+
+      function timeAgo(dateString) {
+        const date = new Date(dateString);
+        const now = new Date();
+        const seconds = Math.round((now - date) / 1000);
+        const minutes = Math.round(seconds / 60);
+        const hours = Math.round(minutes / 60);
+        const days = Math.round(hours / 24);
+
+        if (seconds < 60) return 'Just now';
+        if (minutes < 60) return `${minutes} minutes ago`;
+        if (hours < 24) return `${hours} hours ago`;
+        if (days < 30) return `${days} days ago`;
+        return date.toLocaleDateString();
+      }
+    });
+  </script>
+</body>
+
+</html>

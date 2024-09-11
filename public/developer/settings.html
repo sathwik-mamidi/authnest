@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authnest Developer - Settings</title>
+  <link href="/css/tailwind.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-800">
+  <header class="bg-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+      <a href="/apps" class="flex items-center hover:opacity-80 transition-opacity duration-200">
+        <img src="/developer/images/authnest.png" alt="Authnest Logo" class="h-8 w-auto">
+        <div class="flex flex-col ml-2" style="width: 50%;">
+          <span class="text-gray-800 text-sm font-bold leading-tight">Authnest</span>
+          <span class="text-xs text-gray-600 uppercase leading-none mt-0.5">Developer</span>
+        </div>
+      </a>
+      <div class="flex items-center">
+        <a href="/apps" class="mr-4 text-sm text-gray-600 hover:text-gray-800">Apps</a>
+        <button id="logoutButton"
+          class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 px-4 rounded transition duration-300 ease-in-out">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex justify-end items-start">
+      <div class="text-right">
+        <p id="developerName" class="text-sm font-semibold text-gray-800 mb-1"></p>
+        <p id="developerEmail" class="text-sm text-gray-600"></p>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Developer Settings</h2>
+    <div class="bg-white shadow-md rounded-lg p-6">
+      <h3 class="text-xl font-semibold mb-4">Account Management</h3>
+      <p class="text-gray-600 mb-6">Deleting your developer account will permanently remove all your data, including all
+        apps and clients. This action cannot be undone.</p>
+      <button id="deleteAccountBtn"
+        class="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold py-2 px-4 rounded transition duration-300 ease-in-out">
+        Delete Developer Account
+      </button>
+    </div>
+  </main>
+
+  <!-- Delete Account Confirmation Modal -->
+  <div id="deleteAccountModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+      <div class="mt-3 text-center">
+        <h3 class="text-lg leading-6 font-medium text-gray-900">Delete Developer Account</h3>
+        <div class="mt-2 px-7 py-3">
+          <p class="text-sm text-gray-500">
+            Are you sure you want to delete your developer account? This action cannot be undone.
+          </p>
+        </div>
+        <div class="items-center px-4 py-3">
+          <button id="confirmDeleteBtn"
+            class="px-4 py-2 bg-red-600 text-white text-base font-medium rounded-md w-full shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-300">
+            Delete Account
+          </button>
+          <button id="cancelDeleteBtn"
+            class="mt-3 px-4 py-2 bg-gray-100 text-gray-800 text-base font-medium rounded-md w-full shadow-sm hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-300">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Fetch developer info
+      fetch('/api/developer/info')
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            const info = data.data;
+            document.getElementById('developerName').textContent = info.developerName;
+            document.getElementById('developerEmail').textContent = info.developerEmailId;
+          } else {
+            console.error('Error fetching developer info:', data.error);
+          }
+        })
+        .catch(error => console.error('Error fetching developer info:', error));
+
+      // Logout functionality
+      document.getElementById('logoutButton').addEventListener('click', function () {
+        fetch('/api/developer/logout', { method: 'POST' })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              window.location.href = '/';
+            } else {
+              console.error('Error logging out:', data.error);
+            }
+          })
+          .catch(error => console.error('Error logging out:', error));
+      });
+
+      // Delete account functionality
+      const deleteAccountBtn = document.getElementById('deleteAccountBtn');
+      const deleteAccountModal = document.getElementById('deleteAccountModal');
+      const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+      const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+
+      deleteAccountBtn.addEventListener('click', () => {
+        deleteAccountModal.classList.remove('hidden');
+      });
+
+      cancelDeleteBtn.addEventListener('click', () => {
+        deleteAccountModal.classList.add('hidden');
+      });
+
+      confirmDeleteBtn.addEventListener('click', () => {
+        fetch('/api/developer/delete-account', { method: 'POST' })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              alert('Your developer account has been deleted successfully.');
+              window.location.href = '/';
+            } else {
+              alert(`Failed to delete account: ${data.error}`);
+            }
+          })
+          .catch(error => {
+            console.error('Error deleting account:', error);
+            alert('An error occurred while deleting your account. Please try again.');
+          })
+          .finally(() => {
+            deleteAccountModal.classList.add('hidden');
+          });
+      });
+    });
+  </script>
+</body>
+
+</html>

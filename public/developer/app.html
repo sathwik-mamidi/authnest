@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authnest Developer Dashboard - App Details</title>
+  <link href="/css/tailwind.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-800">
+  <header class="bg-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col sm:flex-row justify-between items-center">
+        <a href="/apps" class="flex items-center hover:opacity-80 transition-opacity duration-200 mb-4 sm:mb-0">
+          <img src="/developer/images/authnest.png" alt="Authnest Logo" class="h-8 w-auto">
+          <div class="flex flex-col ml-2">
+            <span class="text-gray-800 text-sm font-bold leading-tight">Authnest</span>
+            <span class="text-xs text-gray-600 uppercase leading-none mt-0.5">Developer</span>
+          </div>
+        </a>
+        <nav class="flex flex-wrap justify-center sm:justify-end items-center space-x-4">
+          <a href="/apps" class="text-sm text-gray-600 hover:text-gray-800 mb-2 sm:mb-0 px-2 py-1">Apps</a>
+          <a href="/settings" class="text-sm text-gray-600 hover:text-gray-800 mb-2 sm:mb-0 px-2 py-1">Settings</a>
+          <a href="/docs/documentation" target="_blank" rel="noopener noreferrer"
+            class="text-sm text-gray-600 hover:text-gray-800 flex items-center mb-2 sm:mb-0 px-2 py-1">
+            Docs
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+            </svg>
+          </a>
+          <button id="logoutButton"
+            class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 px-4 rounded transition duration-300 ease-in-out">Logout</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+    <div class="flex justify-end items-start">
+      <div class="text-right">
+        <p id="developerName" class="text-sm font-semibold text-gray-800 mb-1"></p>
+        <div class="flex items-center justify-end mb-2">
+          <span id="accountStatusDot" class="w-2 h-2 rounded-full mr-2"></span>
+          <p id="developerEmail" class="text-sm text-gray-600"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex flex-col md:flex-row md:space-x-6">
+      <div class="w-full md:w-2/3 mb-6 md:mb-0">
+        <div class="bg-white shadow-sm rounded-lg p-6 border border-gray-200">
+          <h2 class="text-xl font-semibold mb-4 text-gray-800 text-center">App Details</h2>
+          <form id="appForm" class="space-y-4">
+            <div id="errorMessage" class="text-red-600 text-sm mb-4"></div>
+
+            <div class="grid grid-cols-3 gap-4 items-center text-sm">
+              <label for="appName" class="text-right text-gray-600">App Name: *</label>
+              <input type="text" id="appName" name="name" required
+                class="col-span-2 p-2 bg-white border border-gray-300 rounded-md text-gray-800 focus:ring-blue-500 focus:border-blue-500">
+
+              <label for="appContactEmail" class="text-right text-gray-600">Contact Email: *</label>
+              <input type="email" id="appContactEmail" name="contactEmail" required
+                class="col-span-2 p-2 bg-white border border-gray-300 rounded-md text-gray-800 focus:ring-blue-500 focus:border-blue-500">
+
+              <label for="appHomepage" class="text-right text-gray-600">Homepage:</label>
+              <input type="url" id="appHomepage" name="homepage"
+                class="col-span-2 p-2 bg-white border border-gray-300 rounded-md text-gray-800 focus:ring-blue-500 focus:border-blue-500">
+
+              <label for="appPrivacyPolicy" class="text-right text-gray-600">Privacy Policy:</label>
+              <input type="url" id="appPrivacyPolicy" name="privacyPolicy"
+                class="col-span-2 p-2 bg-white border border-gray-300 rounded-md text-gray-800 focus:ring-blue-500 focus:border-blue-500">
+
+              <label for="appTerms" class="text-right text-gray-600">Terms of Service:</label>
+              <input type="url" id="appTerms" name="terms"
+                class="col-span-2 p-2 bg-white border border-gray-300 rounded-md text-gray-800 focus:ring-blue-500 focus:border-blue-500">
+
+              <label for="allowedDomains" class="text-right text-gray-600">Allowed Domains:</label>
+              <textarea id="allowedDomains" name="allowedDomains" rows="2"
+                class="col-span-2 p-2 bg-white border border-gray-300 rounded-md text-gray-800 focus:ring-blue-500 focus:border-blue-500 text-sm"
+                placeholder="Comma-separated"></textarea>
+
+              <label for="blockedDomains" class="text-right text-gray-600">Blocked Domains:</label>
+              <textarea id="blockedDomains" name="blockedDomains" rows="2"
+                class="col-span-2 p-2 bg-white border border-gray-300 rounded-md text-gray-800 focus:ring-blue-500 focus:border-blue-500 text-sm"
+                placeholder="Comma-separated"></textarea>
+
+              <label for="allowedEmails" class="text-right text-gray-600">Allowed Emails:</label>
+              <textarea id="allowedEmails" name="allowedEmails" rows="2"
+                class="col-span-2 p-2 bg-white border border-gray-300 rounded-md text-gray-800 focus:ring-blue-500 focus:border-blue-500 text-sm"
+                placeholder="Comma-separated email addresses"></textarea>
+
+              <label for="blockedEmails" class="text-right text-gray-600">Blocked Emails:</label>
+              <textarea id="blockedEmails" name="blockedEmails" rows="2"
+                class="col-span-2 p-2 bg-white border border-gray-300 rounded-md text-gray-800 focus:ring-blue-500 focus:border-blue-500 text-sm"
+                placeholder="Comma-separated email addresses"></textarea>
+            </div>
+
+            <button type="submit" id="updateButton"
+              class="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 px-4 rounded transition duration-300 ease-in-out">
+              Update App
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="w-full md:w-1/3">
+        <div class="bg-white shadow-sm rounded-lg p-6 border border-gray-200">
+          <h2 class="text-xl font-semibold mb-4 text-gray-800">App Configuration</h2>
+
+          <div class="space-y-4 text-sm">
+            <div>
+              <h3 class="font-medium mb-2 text-gray-600">Email Settings</h3>
+              <div class="space-y-2">
+                <div class="flex items-center">
+                  <input type="checkbox" id="blockAllEmailProviders" name="blockAllEmailProviders" class="mr-2">
+                  <label for="blockAllEmailProviders" class="text-gray-700">Block all email providers</label>
+                </div>
+                <div class="flex items-center">
+                  <input type="checkbox" id="blockDisposableEmailProviders" name="blockDisposableEmailProviders"
+                    class="mr-2">
+                  <label for="blockDisposableEmailProviders" class="text-gray-700">Block disposable email
+                    providers</label>
+                </div>
+                <div class="flex items-center">
+                  <input type="checkbox" id="oneEmailPerUser" name="oneEmailPerUser" class="mr-2">
+                  <label for="oneEmailPerUser" class="text-gray-700">Allow only one email per user</label>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-medium mb-2 text-gray-600">Scopes</h3>
+              <div id="scopeFields" class="space-y-2">
+                <div class="flex items-center">
+                  <input type="checkbox" id="scope_openid" name="scope_openid" checked disabled class="mr-2">
+                  <label for="scope_openid" class="text-gray-700">OpenID</label>
+                </div>
+                <div class="flex items-center">
+                  <input type="checkbox" id="scope_email" name="scope_email" checked disabled class="mr-2">
+                  <label for="scope_email" class="text-gray-700">Email</label>
+                </div>
+                <div class="flex items-center">
+                  <input type="checkbox" id="scope_profile" name="scope_profile" class="mr-2">
+                  <label for="scope_profile" class="text-gray-700">Profile</label>
+                </div>
+                <div class="flex items-center">
+                  <input type="checkbox" id="scope_offline" name="scope_offline" class="mr-2">
+                  <label for="scope_offline" class="text-gray-700">Offline Access</label>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-medium mb-2 text-gray-600">Profile Scope Configuration</h3>
+              <div id="profileFields" class="space-y-2">
+                <!-- Profile fields will be dynamically added here -->
+              </div>
+              <div id="customFieldForm" class="mt-2 hidden">
+                <input type="text" id="customFieldLabel" placeholder="Field Label"
+                  class="m-1 p-1 text-xs bg-white text-gray-800 border border-gray-300 rounded">
+                <select id="customFieldType"
+                  class="mr-1 p-1 text-xs bg-white text-gray-800 border border-gray-300 rounded">
+                  <option value="text">Text</option>
+                </select>
+                <button type="button" id="saveCustomField"
+                  class="bg-blue-600 text-white text-xs font-semibold py-1 px-2 rounded hover:bg-blue-700 transition-colors">Save</button>
+                <button type="button" id="cancelCustomField"
+                  class="bg-gray-300 text-gray-800 text-xs font-semibold py-1 px-2 rounded hover:bg-gray-400 transition-colors ml-1">Cancel</button>
+              </div>
+              <button type="button" id="addCustomFieldButton" class="mt-2 text-blue-600 text-sm hover:text-blue-700">
+                + Add Custom Field
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 flex justify-end items-center">
+      <button onclick="openModal('appDeleteModal')"
+        class="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold py-2 px-4 rounded transition duration-300 ease-in-out mr-3">Delete
+        App</button>
+    </div>
+
+    <hr class="my-8 border-t border-gray-300">
+
+    <div id="appClientsContainer" class="my-8"></div>
+
+    <div class="flex justify-center">
+      <button onclick="openModal('appClientCreateModal')"
+        class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 px-4 rounded transition duration-300 ease-in-out">Create
+        Client</button>
+    </div>
+
+    <div class="mt-4 flex justify-end">
+      <a href="/docs/documentation" target="_blank" rel="noopener noreferrer"
+        class="text-blue-600 hover:text-blue-800 text-sm font-semibold flex items-center">
+        Documentation
+        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+        </svg>
+      </a>
+    </div>
+
+  </main>
+
+  <br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+  <footer class="bg-gray-100 text-gray-600 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- Authnest Info (Left Side) -->
+        <div class="md:col-span-2">
+          <div class="flex items-center mb-4">
+            <img src="/developer/images/authnest.png" alt="Authnest Logo" class="h-8 w-auto mr-2">
+            <span class="text-xl font-bold text-gray-800">Authnest</span>
+          </div>
+          <p class="text-sm text-gray-600 mb-4">Advanced, Customizable Social Login for B2B SaaS</p>
+          <div class="flex space-x-4">
+            <a href="https://x.com/authnest" target="_blank" rel="noopener noreferrer"
+              class="text-gray-600 hover:text-blue-600">
+              <span class="sr-only">X (formerly Twitter)</span>
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a href="https://linkedin.com/company/authnest" target="_blank" rel="noopener noreferrer"
+              class="text-gray-600 hover:text-blue-600">
+              <span class="sr-only">LinkedIn</span>
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd"
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                  clip-rule="evenodd" />
+              </svg>
+            </a>
+            <a href="mailto:contact@authnest.com" class="text-gray-600 hover:text-blue-600">
+              <span class="sr-only">Email</span>
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navigation and Legal (Right Side) -->
+        <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="text-left">
+            <h3 class="text-lg font-semibold mb-4">Product</h3>
+            <ul class="space-y-2">
+              <li><a href="#features" class="hover:text-blue-600 transition-colors duration-300">Features</a></li>
+              <li><a href="#pricing" class="hover:text-blue-600 transition-colors duration-300">Pricing</a></li>
+              <li><a href="/docs/documentation"
+                  class="hover:text-blue-600 transition-colors duration-300">Documentation</a></li>
+              <li><a href="#faq" class="hover:text-blue-600 transition-colors duration-300">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="text-left">
+            <h3 class="text-lg font-semibold mb-4">Legal</h3>
+            <ul class="space-y-2">
+              <li><a href="/policies/privacy-policy" class="hover:text-blue-600 transition-colors duration-300">Privacy
+                  Policy</a></li>
+              <li><a href="/policies/terms-of-service" class="hover:text-blue-600 transition-colors duration-300">Terms
+                  of Service</a></li>
+              <li><a href="/policies/cookie-policy" class="hover:text-blue-600 transition-colors duration-300">Cookie
+                  Policy</a></li>
+              <li><a href="/policies/refund-policy" class="hover:text-blue-600 transition-colors duration-300">Refund
+                  Policy</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pt-8 border-t border-gray-200 text-center">
+        <p>&copy; 2024 Authnest. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div id="appDeleteModal"
+    class="modal fixed inset-0 z-50 overflow-y-auto bg-black bg-opacity-50 items-center justify-center hidden">
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4">
+      <div class="p-6 border-b border-gray-200">
+        <h2 class="text-lg font-semibold text-gray-800">Delete App</h2>
+      </div>
+      <div class="p-6">
+        <p class="mb-4 text-sm text-gray-600">Are you sure you want to delete "<span id="appNameToDelete"
+            class="font-semibold"></span>"?</p>
+        <p class="mb-4 text-xs text-gray-500">This action cannot be undone.</p>
+      </div>
+      <div class="bg-gray-100 px-6 py-4 flex justify-end space-x-3 rounded-b-lg">
+        <button
+          class="cancelButton px-4 py-2 bg-gray-300 text-sm text-gray-800 rounded hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-400 transition duration-150 ease-in-out">
+          Cancel
+        </button>
+        <button onclick="deleteApp()"
+          class="px-4 py-2 bg-red-600 text-sm text-white rounded hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 transition duration-150 ease-in-out">
+          Delete App
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Client Modal -->
+  <div id="appClientCreateModal"
+    class="modal fixed inset-0 z-50 overflow-y-auto bg-black bg-opacity-50 items-center justify-center hidden">
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4">
+      <div class="p-6 border-b border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-800">Create New Client</h3>
+      </div>
+      <div class="p-6">
+        <form id="createClientForm" class="space-y-4">
+          <div>
+            <label for="appClientType" class="block text-sm font-medium text-gray-700">Client Type</label>
+            <select id="appClientType" name="appClientType"
+              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm text-sm text-gray-800 focus:ring-green-500 focus:border-green-500">
+              <option value="webApplication">Web Application</option>
+            </select>
+          </div>
+
+          <div class="w-full">
+            <label for="appClientName" class="block text-sm mb-2 font-medium text-gray-700">Client Name</label>
+            <input type="text" id="appClientName" name="appClientName" placeholder="OAuth 2.0 Client Name"
+              class="w-full p-2 border border-black rounded-md text-gray-800 focus:ring-blue-500 focus:border-blue-500 text-base">
+          </div>
+
+          <div>
+            <label for="appClientJsOrigins" class="block text-sm font-medium text-gray-700">Authorized JavaScript
+              Origins</label>
+            <div id="appClientJsOriginsContainer" class="mt-1 space-y-2"></div>
+            <button type="button"
+              class="mt-2 w-full inline-flex items-center justify-center px-3 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+              onclick="addJsOriginToAppClientCreateModal()">
+              Add JavaScript Origin
+            </button>
+          </div>
+
+          <div>
+            <label for="appClientRedirectUri" class="block text-sm font-medium text-gray-700">Authorized Redirect
+              URIs</label>
+            <div id="appClientRedirectUrisContainer" class="mt-1 space-y-2"></div>
+            <button type="button"
+              class="mt-2 w-full inline-flex items-center justify-center px-3 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+              onclick="addRedirectUriToAppClientCreateModal()">
+              Add Redirect URI
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="px-6 py-4 bg-gray-100 text-right">
+        <button type="button"
+          class="bg-green-600 text-white px-4 py-2 rounded-md text-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-150 ease-in-out"
+          onclick="createAppClient()">Create Client</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Client Modal -->
+  <div id="appClientEditModal"
+    class="modal fixed inset-0 z-50 overflow-y-auto bg-black bg-opacity-50 items-center justify-center hidden">
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4">
+      <div class="p-6 border-b border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-800">Edit Client</h3>
+      </div>
+      <div class="p-6">
+        <form id="editClientForm" class="space-y-4">
+          <div id="appClientEditErrorMessage" class="text-red-600 text-sm"></div>
+
+          <div class="w-full">
+            <label for="editAppClientName" class="block text-sm mb-2 font-medium text-gray-700">Client Name</label>
+            <input type="text" id="editAppClientName" name="appClientName" placeholder="OAuth 2.0 Client Name"
+              class="w-full p-2 border border-black rounded-md text-gray-800 focus:ring-blue-500 focus:border-blue-500 text-base">
+          </div>
+
+          <div>
+            <h4 class="text-sm font-medium text-gray-700 mb-2">Authorized JavaScript Origins</h4>
+            <div id="editAppClientJsOriginsContainer" class="mt-1 space-y-2"></div>
+            <button type="button"
+              class="mt-2 w-full inline-flex items-center justify-center px-3 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+              onclick="addJsOriginToAppClientEditModal()">
+              Add JavaScript Origin
+            </button>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-medium text-gray-700 mb-2">Authorized Redirect URIs</h4>
+            <div id="editAppClientRedirectUrisContainer" class="mt-1 space-y-2"></div>
+            <button type="button"
+              class="mt-2 w-full inline-flex items-center justify-center px-3 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+              onclick="addRedirectUriToAppClientEditModal()">
+              Add Redirect URI
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="px-6 py-4 bg-gray-100 text-right">
+        <button type="button"
+          class="bg-green-600 text-white px-4 py-2 rounded-md text-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-150 ease-in-out"
+          onclick="updateAppClient()">Update Client</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Client Modal -->
+  <div id="appClientDeleteModal"
+    class="modal fixed inset-0 z-50 overflow-y-auto bg-black bg-opacity-50 items-center justify-center hidden">
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4">
+      <div class="p-6 border-b border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-800">Delete Client</h3>
+      </div>
+      <div class="p-6">
+        <p id="appClientDeleteMessage" class="mb-4 text-sm text-gray-600">
+          Are you sure you want to delete "<span id="appClientNameToDelete" class="font-semibold"></span>"?
+        </p>
+        <p class="text-xs text-gray-500">This action cannot be undone.</p>
+      </div>
+      <div class="px-6 py-4 bg-gray-100 flex justify-end space-x-3 rounded-b-lg">
+        <button
+          class="cancelButton px-4 py-2 bg-gray-300 border border-gray-400 text-sm text-gray-800 rounded hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-400 transition duration-150 ease-in-out">
+          Cancel
+        </button>
+        <button onclick="deleteAppClient()"
+          class="px-4 py-2 bg-red-600 text-sm text-white rounded hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 transition duration-150 ease-in-out">
+          Delete Client
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/developer/app.js"></script>
+
+
+</body>
+
+</html>

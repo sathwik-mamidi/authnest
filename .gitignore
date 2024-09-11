@@ -1,0 +1,6 @@
+node_modules
+.env
+.DS_Store
+error.log
+combined.log
+authnest-prod-keypair.pem
