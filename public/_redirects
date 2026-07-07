@@ -1,0 +1,5 @@
+/oauth2/* /
+/api/* /
+/.well-known/* /
+/developer/* /
+/user/* /

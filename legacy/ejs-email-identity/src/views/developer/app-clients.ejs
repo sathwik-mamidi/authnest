@@ -1,0 +1,255 @@
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900"><%= app.name %> - Clients</h1>
+            <p class="mt-1 text-gray-600">Manage OAuth clients for your application</p>
+        </div>
+        <button
+            onclick="showNewClientModal()"
+            class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+        >
+            Add New Client
+        </button>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <% app.clients.forEach(client => { %>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-lg font-medium text-gray-900">
+                        <%= client.name %>
+                    </h3>
+                    <span class="px-2 py-1 text-xs font-medium rounded-full
+                        <%= client.type === 'web' ? 'bg-blue-100 text-blue-800' :
+                           client.type === 'ios' ? 'bg-green-100 text-green-800' :
+                           client.type === 'android' ? 'bg-purple-100 text-purple-800' :
+                           'bg-gray-100 text-gray-800' %>">
+                        <%= client.type %>
+                    </span>
+                </div>
+
+                <div class="space-y-3 text-sm">
+                    <div>
+                        <label class="text-gray-500">Client ID</label>
+                        <div class="flex items-center mt-1">
+                            <input
+                                type="text"
+                                value="<%= client.clientId %>"
+                                readonly
+                                class="flex-1 px-3 py-2 bg-gray-50 border rounded-md"
+                            >
+                            <button
+                                onclick="copyToClipboard(this, '<%= client.clientId %>')"
+                                class="ml-2 text-gray-500 hover:text-gray-700"
+                            >
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-gray-500">Redirect URIs</label>
+                        <div class="mt-1 text-gray-700">
+                            <% client.redirectUris.forEach(uri => { %>
+                                <div class="truncate"><%= uri %></div>
+                            <% }) %>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t mt-4">
+                        <button
+                            onclick="editClient('<%= client.id %>')"
+                            class="text-blue-600 hover:text-blue-700 mr-4"
+                        >
+                            Edit
+                        </button>
+                        <% if (app.clients.length > 1) { %>
+                            <button
+                                onclick="deleteClient('<%= client.id %>')"
+                                class="text-red-600 hover:text-red-700"
+                            >
+                                Delete
+                            </button>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>
+
+<!-- New Client Modal -->
+<div id="clientModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center">
+    <div class="bg-white rounded-lg max-w-md w-full p-6">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-medium text-gray-900" id="modalTitle">New Client</h3>
+            <button onclick="hideClientModal()" class="text-gray-400 hover:text-gray-500">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <form id="clientForm" onsubmit="handleClientSubmit(event)" class="space-y-4">
+            <input type="hidden" id="clientId" name="clientId">
+
+            <div>
+                <label for="clientName" class="block text-sm font-medium text-gray-700">Client Name</label>
+                <input
+                    type="text"
+                    id="clientName"
+                    name="name"
+                    required
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                >
+            </div>
+
+            <div>
+                <label for="clientType" class="block text-sm font-medium text-gray-700">Client Type</label>
+                <select
+                    id="clientType"
+                    name="type"
+                    required
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                >
+                    <option value="web">Web Application</option>
+                    <option value="ios">iOS Application</option>
+                    <option value="android">Android Application</option>
+                    <option value="desktop">Desktop Application</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="redirectUris" class="block text-sm font-medium text-gray-700">
+                    Redirect URIs
+                    <span class="text-gray-500">(one per line)</span>
+                </label>
+                <textarea
+                    id="redirectUris"
+                    name="redirectUris"
+                    rows="3"
+                    required
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                    placeholder="https://example.com/callback"
+                ></textarea>
+            </div>
+
+            <div class="flex justify-end space-x-3 mt-6">
+                <button
+                    type="button"
+                    onclick="hideClientModal()"
+                    class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-500"
+                >
+                    Cancel
+                </button>
+                <button
+                    type="submit"
+                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700"
+                >
+                    Save Client
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+let currentAppId = '<%= app.id %>';
+
+function showNewClientModal() {
+    document.getElementById('modalTitle').textContent = 'New Client';
+    document.getElementById('clientForm').reset();
+    document.getElementById('clientId').value = '';
+    document.getElementById('clientModal').classList.remove('hidden');
+}
+
+function hideClientModal() {
+    document.getElementById('clientModal').classList.add('hidden');
+}
+
+function editClient(clientId) {
+    const client = window.clients.find(c => c.id === clientId);
+    if (!client) return;
+
+    document.getElementById('modalTitle').textContent = 'Edit Client';
+    document.getElementById('clientId').value = clientId;
+    document.getElementById('clientName').value = client.name;
+    document.getElementById('clientType').value = client.type;
+    document.getElementById('redirectUris').value = client.redirectUris.join('\n');
+    document.getElementById('clientModal').classList.remove('hidden');
+}
+
+async function handleClientSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    const clientId = form.clientId.value;
+    const isNew = !clientId;
+
+    const data = {
+        name: form.name.value,
+        type: form.type.value,
+        redirectUris: form.redirectUris.value.split('\n').map(uri => uri.trim()).filter(Boolean)
+    };
+
+    try {
+        const response = await fetch(`/developer/apps/${currentAppId}/clients${isNew ? '' : '/' + clientId}`, {
+            method: isNew ? 'POST' : 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        if (!response.ok) throw new Error('Failed to save client');
+
+        // Refresh the page to show updated data
+        window.location.reload();
+    } catch (error) {
+        console.error('Error saving client:', error);
+        alert('Failed to save client');
+    }
+}
+
+async function deleteClient(clientId) {
+    if (!confirm('Are you sure you want to delete this client?')) return;
+
+    try {
+        const response = await fetch(`/developer/apps/${currentAppId}/clients/${clientId}`, {
+            method: 'DELETE'
+        });
+
+        if (!response.ok) throw new Error('Failed to delete client');
+
+        // Refresh the page to show updated data
+        window.location.reload();
+    } catch (error) {
+        console.error('Error deleting client:', error);
+        alert('Failed to delete client');
+    }
+}
+
+function copyToClipboard(button, text) {
+    navigator.clipboard.writeText(text).then(() => {
+        const originalText = button.textContent;
+        button.textContent = 'Copied!';
+        setTimeout(() => {
+            button.textContent = originalText;
+        }, 2000);
+    });
+}
+
+// Store clients data for easy access
+window.clients = JSON.parse('<%- JSON.stringify(app.clients) %>');
+
+// Close modal when clicking outside
+document.getElementById('clientModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) {
+        hideClientModal();
+    }
+});
+
+// Close modal on escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        hideClientModal();
+    }
+});
+</script>

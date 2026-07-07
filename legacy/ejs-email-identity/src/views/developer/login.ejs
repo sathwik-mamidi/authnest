@@ -1,0 +1,145 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8">
+        <div>
+            <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                Sign in to Developer Portal
+            </h2>
+        </div>
+
+        <div class="mt-8 space-y-6">
+            <div id="emailStep">
+                <div>
+                    <label for="email" class="sr-only">Email address</label>
+                    <input id="email" name="email" type="email" required
+                        class="appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
+                        placeholder="Email address">
+                </div>
+                <div class="mt-4">
+                    <button id="sendOtpButton" onclick="sendOTP()"
+                        class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Send Verification Code
+                    </button>
+                </div>
+            </div>
+
+            <div id="otpStep" class="hidden">
+                <div>
+                    <label for="otp" class="sr-only">Verification Code</label>
+                    <input id="otp" name="otp" type="text" required
+                        class="appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
+                        placeholder="Enter verification code">
+                </div>
+                <div class="mt-4">
+                    <button id="verifyOtpButton" onclick="verifyOTP()"
+                        class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Verify Code
+                    </button>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="hidden mt-2 text-sm text-red-600"></div>
+            <div id="successMessage" class="hidden mt-2 text-sm text-green-600"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function showError(message) {
+    const errorDiv = document.getElementById('errorMessage');
+    errorDiv.textContent = message;
+    errorDiv.classList.remove('hidden');
+    setTimeout(() => errorDiv.classList.add('hidden'), 5000);
+}
+
+function showSuccess(message) {
+    const successDiv = document.getElementById('successMessage');
+    successDiv.textContent = message;
+    successDiv.classList.remove('hidden');
+    setTimeout(() => successDiv.classList.add('hidden'), 5000);
+}
+
+document.getElementById('email').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        sendOTP();
+    }
+});
+
+document.getElementById('otp').addEventListener('input', function(e) {
+    const otp = e.target.value;
+    if (otp.length === 6) {
+        verifyOTP();
+    }
+});
+
+async function sendOTP() {
+    const email = document.getElementById('email').value;
+    const button = document.getElementById('sendOtpButton');
+    const originalText = button.textContent;
+
+    try {
+        button.disabled = true;
+        button.textContent = 'Sending...';
+
+        const response = await fetch('/auth/send-otp', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ email })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+            document.getElementById('emailStep').classList.add('hidden');
+            document.getElementById('otpStep').classList.remove('hidden');
+            document.getElementById('otp').focus();
+            showSuccess('Verification code sent');
+        } else {
+            showError(data.error || 'Failed to send verification code');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        showError('Failed to send verification code');
+    } finally {
+        button.disabled = false;
+        button.textContent = originalText;
+    }
+}
+
+async function verifyOTP() {
+    const email = document.getElementById('email').value;
+    const otp = document.getElementById('otp').value;
+    const button = document.getElementById('verifyOtpButton');
+    const originalText = button.textContent;
+
+    try {
+        button.disabled = true;
+        button.textContent = 'Verifying...';
+
+        const response = await fetch('/auth/verify-otp', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ email, otp })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+            window.location.href = data.redirect;
+        } else {
+            showError(data.error || 'Verification failed');
+            button.disabled = false;
+            button.textContent = originalText;
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        showError('Failed to verify OTP');
+        button.disabled = false;
+        button.textContent = originalText;
+    }
+}
+</script>

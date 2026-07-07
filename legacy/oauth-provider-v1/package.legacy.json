@@ -1,0 +1,33 @@
+{
+  "name": "authnest",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:css": "tailwindcss -i ./public/input.css -o ./public/tailwind.css --watch"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@paddle/paddle-node-sdk": "^1.9.1",
+    "body-parser": "^1.20.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-rate-limit": "^7.4.1",
+    "express-validator": "^7.2.0",
+    "jose": "^5.9.6",
+    "jsonwebtoken": "^9.0.2",
+    "nanoid": "^5.0.8",
+    "redis": "^4.7.0",
+    "resend": "^4.0.0",
+    "vhost": "^3.0.2",
+    "winston": "^3.15.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.14"
+  }
+}

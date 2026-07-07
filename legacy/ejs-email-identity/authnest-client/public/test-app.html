@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authnest Test Client</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .result {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .error {
+            background: #fee;
+            border-left: 4px solid #f66;
+            padding: 10px;
+            margin: 10px 0;
+            color: #600;
+        }
+    </style>
+</head>
+<body>
+    <h1>Authnest Test Client</h1>
+    <p>This is a test client application that demonstrates the OAuth 2.0 flow with Authnest.</p>
+
+    <div id="loginSection">
+        <h2>Step 1: Login</h2>
+        <button onclick="startLogin()">Login with Authnest</button>
+    </div>
+
+    <div id="tokenSection" style="display: none;">
+        <h2>Step 2: Token Information</h2>
+        <div>
+            <h3>Access Token:</h3>
+            <div id="accessToken" class="result"></div>
+
+            <h3>Token Details:</h3>
+            <div id="tokenDetails" class="result"></div>
+
+            <button onclick="getUserInfo()">Get User Info</button>
+            <div id="userInfo" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const config = {
+            clientId: '13bff859f645bb291f0a239610a978726fd48532d9966c1d',
+            clientSecret: '0f85fc94f854449aca1e35a66889a13c706fe444c88c0322bc579e4437a4b368',
+            redirectUri: 'http://localhost:4000/test-app.html',
+            authDomain: 'http://localhost:3000'
+        };
+
+        // Generate random state
+        function generateState() {
+            const array = new Uint8Array(16);
+            crypto.getRandomValues(array);
+            return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
+        }
+
+        // Start login flow
+        function startLogin() {
+            const state = generateState();
+            sessionStorage.setItem('oauth_state', state);
+
+            const authUrl = new URL(`${config.authDomain}/oauth/authorize`);
+            authUrl.searchParams.set('client_id', config.clientId);
+            authUrl.searchParams.set('redirect_uri', config.redirectUri);
+            authUrl.searchParams.set('response_type', 'code');
+            authUrl.searchParams.set('state', state);
+            authUrl.searchParams.set('scope', 'email');
+
+            window.location.href = authUrl.toString();
+        }
+
+        // Handle OAuth callback
+        async function handleCallback() {
+            const params = new URLSearchParams(window.location.search);
+            const code = params.get('code');
+            const state = params.get('state');
+            const savedState = sessionStorage.getItem('oauth_state');
+
+            if (!code) return; // Not a callback
+
+            if (state !== savedState) {
+                showError('State mismatch! Possible security issue.');
+                return;
+            }
+
+            try {
+                // Exchange code for tokens
+                const tokenResponse = await fetch(`${config.authDomain}/oauth/token`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        grant_type: 'authorization_code',
+                        code,
+                        client_id: config.clientId,
+                        client_secret: config.clientSecret,
+                        redirect_uri: config.redirectUri
+                    })
+                });
+
+                if (!tokenResponse.ok) {
+                    const error = await tokenResponse.json();
+                    throw new Error(`Token exchange failed: ${error.error}`);
+                }
+
+                const tokens = await tokenResponse.json();
+
+                // Display tokens
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('tokenSection').style.display = 'block';
+                document.getElementById('accessToken').textContent = tokens.access_token;
+                document.getElementById('tokenDetails').textContent = JSON.stringify(tokens, null, 2);
+
+                // Store tokens
+                sessionStorage.setItem('access_token', tokens.access_token);
+                if (tokens.refresh_token) {
+                    sessionStorage.setItem('refresh_token', tokens.refresh_token);
+                }
+
+                // Clean up
+                sessionStorage.removeItem('oauth_state');
+                // Remove code from URL without refreshing
+                window.history.replaceState({}, document.title, window.location.pathname);
+
+            } catch (error) {
+                console.error('Token exchange failed:', error);
+                showError(`Failed to exchange code for tokens: ${error.message}`);
+            }
+        }
+
+        // Get user info
+        async function getUserInfo() {
+            const accessToken = sessionStorage.getItem('access_token');
+            if (!accessToken) {
+                showError('No access token found');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${config.authDomain}/oauth/userinfo`, {
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`
+                    }
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error);
+                }
+
+                const userInfo = await response.json();
+                document.getElementById('userInfo').textContent = JSON.stringify(userInfo, null, 2);
+            } catch (error) {
+                console.error('Failed to get user info:', error);
+                showError(`Failed to get user info: ${error.message}`);
+            }
+        }
+
+        // Show error message
+        function showError(message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error';
+            errorDiv.textContent = message;
+            document.body.insertBefore(errorDiv, document.body.firstChild);
+            setTimeout(() => errorDiv.remove(), 5000);
+        }
+
+        // Check for callback on page load
+        handleCallback();
+    </script>
+</body>
+</html>

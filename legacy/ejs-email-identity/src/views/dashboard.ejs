@@ -1,0 +1,187 @@
+<div class="flex h-screen bg-gray-100">
+    <!-- Sidebar -->
+    <div class="w-64 bg-white shadow-sm">
+        <div class="p-4">
+            <div class="font-medium text-gray-900">Your Authnest Email</div>
+            <div class="text-sm text-gray-600"><%= userEmail %></div>
+        </div>
+        <nav class="mt-4">
+            <a href="/dashboard" class="block px-4 py-2 bg-gray-50 text-blue-600">Home</a>
+            <a href="/dashboard/settings" class="block px-4 py-2 text-gray-700">Settings</a>
+            <a href="/auth/logout"
+               class="block px-4 py-2 text-red-600 hover:bg-red-50 mt-4 border-t"
+               onclick="return confirm('Are you sure you want to logout?')"
+            >
+                Logout
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex">
+        <!-- Auth History -->
+        <div class="w-64 border-r border-gray-200 p-4">
+            <h2 class="text-lg font-medium mb-4">Recent Activity</h2>
+            <div class="space-y-3">
+                <% authHistory.forEach(auth => { %>
+                    <div class="p-3 bg-white rounded-lg shadow-sm">
+                        <div class="text-sm">
+                            <% if (auth.type === 'signup') { %>
+                                Signed up with <span class="font-medium"><%= auth.clientName || 'Authnest' %></span>
+                            <% } else { %>
+                                Authenticated <span class="font-medium"><%= auth.clientName %></span>
+                            <% } %>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                            <%= auth.timeAgo %> ago
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+
+        <!-- Email List -->
+        <div class="w-80 border-r border-gray-200">
+            <div class="p-4">
+                <h2 class="text-lg font-medium mb-4">Inbox</h2>
+                <div class="space-y-2">
+                    <% emails.forEach(email => { %>
+                        <a
+                            href="/dashboard?email=<%= email.id %>"
+                            class="block p-3 bg-white rounded-lg hover:bg-gray-50 <%= !email.read ? 'border-l-4 border-blue-500' : '' %>"
+                        >
+                            <div class="font-medium <%= !email.read ? 'text-black' : 'text-gray-600' %>">
+                                <%= email.subject %>
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                From: <%= email.fromName || email.from %>
+                            </div>
+                            <div class="text-xs text-gray-400">
+                                <%= email.timeAgo %>
+                            </div>
+                        </a>
+                    <% }) %>
+                </div>
+            </div>
+        </div>
+
+        <!-- Email Content -->
+        <div class="flex-1 p-4">
+            <% if (selectedEmail) { %>
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h1 class="text-2xl font-medium mb-4"><%= selectedEmail.subject %></h1>
+                    <div class="flex items-center space-x-2 text-gray-600 mb-6">
+                        <span>From: <%= selectedEmail.from.name || selectedEmail.from.address %></span>
+                        <span>•</span>
+                        <span><%= formatTimeAgo(selectedEmail.receivedAt) %></span>
+                    </div>
+                    <div class="prose max-w-none">
+                        <%- selectedEmail.html || selectedEmail.text %>
+                    </div>
+                    <% if (selectedEmail.attachments?.length > 0) { %>
+                        <div class="mt-6 border-t pt-4">
+                            <h3 class="text-lg font-medium mb-2">Attachments</h3>
+                            <div class="space-y-2">
+                                <% selectedEmail.attachments.forEach(attachment => { %>
+                                    <div class="flex items-center space-x-2">
+                                        <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M8 4a3 3 0 00-3 3v4a5 5 0 0010 0V7a1 1 0 112 0v4a7 7 0 11-14 0V7a5 5 0 0110 0v4a3 3 0 11-6 0V7a1 1 0 012 0v4a1 1 0 102 0V7a3 3 0 00-3-3z" />
+                                        </svg>
+                                        <span class="text-sm text-gray-600"><%= attachment.filename %></span>
+                                    </div>
+                                <% }) %>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            <% } else { %>
+                <div class="h-full flex items-center justify-center text-gray-500">
+                    Select an email to view its content
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<!-- New Email Modal -->
+<% if (showNewEmailModal) { %>
+<div id="emailModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-lg max-w-md w-full relative">
+        <!-- Add close button -->
+        <button
+            id="closeModal"
+            class="absolute top-2 right-2 text-gray-500 hover:text-gray-700"
+            aria-label="Close modal"
+        >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+
+        <h3 class="text-lg font-medium mb-4">Your New Authnest Email</h3>
+        <div class="bg-gray-50 p-3 rounded text-center mb-4">
+            <span class="font-mono text-lg"><%= userEmail %></span>
+        </div>
+        <p class="text-sm text-gray-600 mb-4">
+            This email will be used for authentication with <%= appName %>.
+            You can manage all your authentications from the dashboard.
+        </p>
+        <button id="continueButton" class="w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+            Continue to <%= appName %>
+        </button>
+    </div>
+</div>
+
+<script src="/js/auth.js"></script>
+<script>
+    const modal = document.getElementById('emailModal');
+    const modalContent = modal.querySelector('.bg-white');
+    const closeButton = document.getElementById('closeModal');
+    const redirectUrl = '<%= redirectUrl %>';
+
+    // Close modal when clicking outside
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            window.location.href = '/dashboard';
+        }
+    });
+
+    // Close modal when clicking close button
+    closeButton.addEventListener('click', () => {
+        window.location.href = '/dashboard';
+    });
+
+    // Close modal when pressing escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal) {
+            window.location.href = '/dashboard';
+        }
+    });
+
+    // Continue to app
+    document.getElementById('continueButton')?.addEventListener('click', () => continueAuth(redirectUrl));
+</script>
+<% } %>
+
+<% if (process.env.NODE_ENV === 'development') { %>
+<script>
+function sendTestEmail() {
+    fetch('/dashboard/test-email', {
+        method: 'POST',
+        credentials: 'include'
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert('Test email sent! Check Maildev interface.');
+        } else {
+            alert('Failed to send test email');
+        }
+    })
+    .catch(err => {
+        console.error('Error:', err);
+        alert('Error sending test email');
+    });
+}
+</script>
+<% } %>

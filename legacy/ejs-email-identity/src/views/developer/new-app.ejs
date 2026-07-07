@@ -1,0 +1,226 @@
+<div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/apps" class="text-xl font-semibold text-blue-600">Authnest</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-600"><%= req.session.developerId %></span>
+                    <a href="/auth/logout" class="text-sm text-gray-600 hover:text-gray-900">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-2xl mx-auto py-8 px-4">
+        <!-- Back and Title -->
+        <div class="flex items-center mb-6">
+            <a href="/apps" class="mr-3 text-gray-400 hover:text-gray-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </a>
+            <h1 class="text-xl font-semibold text-gray-900">Create New Application</h1>
+        </div>
+
+        <!-- Form -->
+        <form id="newAppForm" class="space-y-8">
+            <!-- App Information -->
+            <div>
+                <h2 class="text-lg font-medium text-gray-900">App information</h2>
+                <p class="mt-1 text-sm text-gray-500">This shows in the consent screen, and helps end users know who you are and contact you</p>
+
+                <div class="mt-6 space-y-6">
+                    <!-- App Logo -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">App Logo</label>
+                        <div class="mt-2 flex items-center space-x-4">
+                            <div class="w-24 h-24 border border-gray-300 rounded-lg overflow-hidden bg-white">
+                                <img id="logoPreview" src="/images/default-app-logo.png" alt="App logo preview" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <input type="file" id="logoInput" name="logo" accept="image/jpeg,image/png,image/bmp" class="hidden">
+                                <button
+                                    type="button"
+                                    onclick="document.getElementById('logoInput').click()"
+                                    class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
+                                >
+                                    Upload Logo
+                                </button>
+                                <p class="mt-1 text-xs text-gray-500">Square image, 120x120px recommended. Max 1MB.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- App Name -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">
+                            App name <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            name="name"
+                            required
+                            pattern="^[a-zA-Z0-9\s\-]+$"
+                            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                            placeholder="Enter your application name"
+                        >
+                        <p class="mt-1 text-xs text-gray-500">The name of the app asking for consent</p>
+                    </div>
+
+                    <!-- User Support Email -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">
+                            User support email <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="email"
+                            name="contactEmail"
+                            required
+                            value="<%= req.session.developerId %>"
+                            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                        >
+                        <p class="mt-1 text-xs text-gray-500">For users to contact you with questions about their consent</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App Domain -->
+            <div>
+                <h2 class="text-lg font-medium text-gray-900">App domain</h2>
+                <p class="mt-1 text-sm text-gray-500">To protect you and your users, we only allow apps to use authorized domains.</p>
+
+                <div class="mt-6 space-y-6">
+                    <!-- Homepage -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Application home page</label>
+                        <input
+                            type="url"
+                            name="homepage"
+                            required
+                            placeholder="https://your-app.com"
+                            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                        >
+                        <p class="mt-1 text-xs text-gray-500">Provide users a link to your home page</p>
+                    </div>
+
+                    <!-- Authorized Domain -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Authorized domains</label>
+                        <input
+                            type="text"
+                            name="authorizedDomain"
+                            placeholder="example.com"
+                            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                        >
+                        <p class="mt-1 text-xs text-gray-500">
+                            Domains that will be allowed in OAuth client configurations. You can add domains later when setting up clients.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legal Information -->
+            <div>
+                <h2 class="text-lg font-medium text-gray-900">Legal Information</h2>
+                <div class="mt-6 space-y-6">
+                    <!-- Privacy Policy -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Application privacy policy link</label>
+                        <input
+                            type="url"
+                            name="privacyPolicyUrl"
+                            placeholder="https://your-app.com/privacy"
+                            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                        >
+                        <p class="mt-1 text-xs text-gray-500">Provide users a link to your public privacy policy</p>
+                    </div>
+
+                    <!-- Terms of Service -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Application terms of service link</label>
+                        <input
+                            type="url"
+                            name="termsOfServiceUrl"
+                            placeholder="https://your-app.com/terms"
+                            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                        >
+                        <p class="mt-1 text-xs text-gray-500">Provide users a link to your public terms of service</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex justify-end space-x-3 pt-6">
+                <a
+                    href="/apps"
+                    class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-500"
+                >
+                    Cancel
+                </a>
+                <button
+                    type="submit"
+                    class="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                >
+                    Create Application
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function previewLogo(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    // Validate file size (1MB)
+    if (file.size > 1024 * 1024) {
+        alert('Logo file must be less than 1MB');
+        event.target.value = '';
+        return;
+    }
+
+    // Validate file type
+    if (!['image/jpeg', 'image/png', 'image/bmp'].includes(file.type)) {
+        alert('Logo must be JPG, PNG, or BMP format');
+        event.target.value = '';
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        document.getElementById('logoPreview').src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+document.getElementById('logoInput').addEventListener('change', previewLogo);
+
+document.getElementById('newAppForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+
+    try {
+        const response = await fetch('/apps', {
+            method: 'POST',
+            body: formData
+        });
+
+        if (response.ok) {
+            const app = await response.json();  // Get the created app data
+            window.location.href = `/apps/${app.id}`;  // Redirect to the new app's details page
+        } else {
+            const error = await response.json();
+            alert(error.error || 'Failed to create application');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Failed to create application');
+    }
+});
+</script>

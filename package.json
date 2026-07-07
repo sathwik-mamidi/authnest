@@ -1,0 +1,36 @@
+{
+  "name": "authnest",
+  "version": "1.0.0",
+  "description": "Public-safe archive and local demo for the retired Authnest authentication project.",
+  "main": "index.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build:data": "node scripts/build-static-data.js",
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test tests/*.test.js",
+    "check": "npm run build:data && npm run check:server && npm run check:static && npm test",
+    "check:server": "node --check index.js && node --check src/archive-app.js && node --check src/archive-data.js && node --check src/archive-validation.js && node --check scripts/build-static-data.js && node --check tests/archive-app.test.js",
+    "check:static": "node --check public/app.js && node --check public/archive-data.js",
+    "deploy:pages": "npx wrangler pages deploy public --project-name authnest",
+    "deploy:pages:preview": "npx wrangler pages deploy public --project-name authnest --branch preview"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Sathwik Mamidi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sathwik-mamidi/authnest.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sathwik-mamidi/authnest/issues"
+  },
+  "homepage": "https://github.com/sathwik-mamidi/authnest#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "helmet": "^8.2.0"
+  }
+}

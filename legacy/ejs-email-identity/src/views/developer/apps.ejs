@@ -1,0 +1,107 @@
+<div class="min-h-screen bg-gray-100">
+    <!-- Header -->
+    <nav class="bg-white shadow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="/apps" class="text-xl font-bold text-blue-600">
+                            Authnest
+                        </a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-600">
+                        <%= req.session.developerId %>
+                    </span>
+                    <a href="/auth/logout" class="text-sm text-red-600 hover:text-red-800"
+                        onclick="return confirm('Are you sure you want to logout?')">
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="px-4 py-4 sm:px-0">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">Your Applications</h2>
+                <a href="/apps/new"
+                    class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700">
+                    Create New App
+                </a>
+            </div>
+
+            <div class="bg-white shadow overflow-hidden rounded-lg">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                Name
+                            </th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                App ID
+                            </th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                Homepage URL
+                            </th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                Description
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <% if (apps.length === 0) { %>
+                            <tr>
+                                <td colspan="4" class="px-6 py-4 text-center text-sm text-gray-500">
+                                    No applications found. Create your first application to get started.
+                                </td>
+                            </tr>
+                        <% } else { %>
+                            <% apps.sort((a, b) => parseInt(a.createdAt) - parseInt(b.createdAt)).forEach(app => { %>
+                                <tr
+                                    onclick="window.location.href='/apps/<%= app.id %>'"
+                                    class="hover:bg-gray-50 cursor-pointer"
+                                >
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <% if (app.logo) { %>
+                                                <div class="flex-shrink-0 h-8 w-8">
+                                                    <img class="h-8 w-8 rounded object-cover" src="<%= app.logo %>" alt="<%= app.name %> logo">
+                                                </div>
+                                            <% } %>
+                                            <div class="<%= app.logo ? 'ml-4' : '' %>">
+                                                <div class="text-sm font-medium text-gray-900">
+                                                    <%= app.name %>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        <%= app.id %>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600 hover:text-blue-800">
+                                        <% if (app.homepage) { %>
+                                            <a href="<%= app.homepage %>" target="_blank" onclick="event.stopPropagation()">
+                                                <%= app.homepage %>
+                                            </a>
+                                        <% } else { %>
+                                            <span class="text-gray-500">Not set</span>
+                                        <% } %>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-500">
+                                        <div class="max-w-xs truncate">
+                                            <%= app.description || 'No description' %>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

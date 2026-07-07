@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authnest - The Professional's Social Login</title>
+  <link href="/css/tailwind.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-800">
+  <header class="bg-gray-100 shadow-sm">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex justify-between items-center">
+        <a href="/" class="flex items-center hover:opacity-80 transition-opacity duration-200">
+          <img src="/user/images/authnest-logo.png" alt="Authnest Logo" class="h-8 w-auto">
+          <span class="font-bold text-xl text-gray-900 ml-2">Authnest</span>
+        </a>
+        <div class="hidden md:flex items-center space-x-4">
+          <a href="#features"
+            class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Features</a>
+          <a href="#faq" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">FAQ</a>
+          <button id="openLoginModal"
+            class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 px-4 rounded transition duration-300 ease-in-out">Login</button>
+        </div>
+        <div class="md:hidden">
+          <button id="mobile-menu-button" aria-label="Toggle mobile menu"
+            class="text-gray-600 hover:text-blue-600 focus:outline-none">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="md:hidden hidden mt-4">
+        <a href="#features" class="block text-gray-600 hover:text-blue-600 py-2">Features</a>
+        <a href="#faq" class="block text-gray-600 hover:text-blue-600 py-2">FAQ</a>
+        <button id="openLoginModalMobile"
+          class="mt-2 w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 px-4 rounded transition duration-300 ease-in-out">Login</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section
+      class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24 text-center bg-gradient-to-b from-gray-50 to-white">
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-800 mb-6 leading-tight">
+        Social Login for<br>
+        <span class="text-blue-600">Professionals</span>
+      </h1>
+      <p class="text-xl sm:text-2xl text-gray-600 mb-10 max-w-3xl mx-auto">
+        Effortlessly manage your professional and personal identities. Enjoy secure, privacy-focused logins with
+        Authnest.
+      </p>
+      <button id="openGetStartedModal"
+        class="bg-blue-600 hover:bg-blue-700 text-white text-xl font-semibold py-3 px-8 rounded-lg transition duration-300 ease-in-out">
+        Sign in with Authnest like a Professional
+      </button>
+    </section>
+
+    <section id="features" class="bg-gradient-to-b from-gray-50 to-white py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Why Professionals Choose Authnest?</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div
+            class="bg-white p-6 rounded-lg shadow-md transform transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <div class="flex items-center mb-4">
+              <svg class="w-8 h-8 mr-3 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                </path>
+              </svg>
+              <h3 class="text-xl font-semibold text-gray-800">Multi-Email Management</h3>
+            </div>
+            <p class="text-gray-600">Easily manage work, personal, and secondary email addresses. Choose the right
+              identity for each platform you use.</p>
+          </div>
+          <div
+            class="bg-white p-6 rounded-lg shadow-md transform transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <div class="flex items-center mb-4">
+              <svg class="w-8 h-8 mr-3 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01">
+                </path>
+              </svg>
+              <h3 class="text-xl font-semibold text-gray-800">Activity Tracking</h3>
+            </div>
+            <p class="text-gray-600">Keep track of which account you used to log in to each platform, maintaining
+              control over your digital footprint.</p>
+          </div>
+          <div
+            class="bg-white p-6 rounded-lg shadow-md transform transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <div class="flex items-center mb-4">
+              <svg class="w-8 h-8 mr-3 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                </path>
+              </svg>
+              <h3 class="text-xl font-semibold text-gray-800">Granular Information Control</h3>
+            </div>
+            <p class="text-gray-600">Fine-tune what information you share with each platform. Maintain privacy while
+              providing necessary details.</p>
+          </div>
+          <div
+            class="bg-white p-6 rounded-lg shadow-md transform transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <div class="flex items-center mb-4">
+              <svg class="w-8 h-8 mr-3 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+                </path>
+              </svg>
+              <h3 class="text-xl font-semibold text-gray-800">Enhanced Profile Scopes</h3>
+            </div>
+            <p class="text-gray-600">Add professional details like job title and organization. Share consistent
+              information across platforms without repetitive data entry.</p>
+          </div>
+          <div
+            class="bg-white p-6 rounded-lg shadow-md transform transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <div class="flex items-center mb-4">
+              <svg class="w-8 h-8 mr-3 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                </path>
+              </svg>
+              <h3 class="text-xl font-semibold text-gray-800">Privacy-Focused</h3>
+            </div>
+            <p class="text-gray-600">Your information is used solely for authentication. We prioritize your privacy and
+              never share or sell your data.</p>
+          </div>
+          <div
+            class="bg-white p-6 rounded-lg shadow-md transform transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <div class="flex items-center mb-4">
+              <svg class="w-8 h-8 mr-3 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                </path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              <h3 class="text-xl font-semibold text-gray-800">Easy Configuration</h3>
+            </div>
+            <p class="text-gray-600">Set up your Authnest account quickly and easily. Customize your settings with
+              intuitive controls for a personalized experience.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Frequently Asked Questions</h2>
+      <div class="space-y-8">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-2 text-gray-800">How does Authnest differ from other social logins?</h3>
+          <p class="text-gray-600">Authnest is tailored for professionals managing multiple identities, offering unique
+            features such as:</p>
+          <ul class="list-disc list-inside mt-2 text-gray-600">
+            <li>Multi-email management for personal and professional accounts</li>
+            <li>Activity tracking to monitor logins across platforms</li>
+            <li>Granular information control for privacy</li>
+            <li>Additional work-based profile scopes</li>
+          </ul>
+          <p class="mt-2 text-gray-600">These features make Authnest uniquely suited for professional use, providing
+            greater control and flexibility over your online identities.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-2 text-gray-800">Can I use Authnest with personal emails?</h3>
+          <p class="text-gray-600">Yes, Authnest is versatile and supports both personal and professional emails, giving
+            you the flexibility to choose how you manage your accounts.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-2 text-gray-800">Is my data safe with Authnest?</h3>
+          <p class="text-gray-600">Absolutely. We are committed to protecting your privacy. Your email addresses are
+            used strictly for login purposes and are never shared with third parties.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-2 text-gray-800">What if I need to change or add an email?</h3>
+          <p class="text-gray-600">You can easily update or add email addresses in your Authnest account, ensuring your
+            login experience adapts to your evolving needs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="developer-integration" class="bg-gray-100 py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+          <div class="px-6 py-12 sm:px-12 lg:flex lg:items-center lg:justify-between">
+            <div>
+              <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                <span class="block">Are you a developer?</span>
+                <span class="block text-blue-600">Integrate Authnest into your website</span>
+              </h2>
+              <p class="mt-3 max-w-3xl text-lg text-gray-600">
+                Elevate your website authentication with Authnest's advanced, customizable social login solution
+                designed
+                exclusively for professionals.
+              </p>
+              <ul class="mt-4 text-gray-600">
+                <li class="flex items-center">
+                  <svg class="h-5 w-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                  Domain-based access control for enterprise clients
+                </li>
+                <li class="flex items-center mt-2">
+                  <svg class="h-5 w-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                  Flexible email management for work and personal accounts
+                </li>
+                <li class="flex items-center mt-2">
+                  <svg class="h-5 w-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                  Advanced user profile scopes for professional information
+                </li>
+              </ul>
+            </div>
+            <div class="mt-8 flex lg:mt-0 lg:flex-shrink-0">
+              <div class="inline-flex rounded-md shadow">
+                <a href="https://developer.authnest.com"
+                  class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+                  Integrate Authnest
+                  <svg class="ml-2 -mr-1 h-5 w-5" fill="currentColor" viewBox="0 0 20 20"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd"
+                      d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                      clip-rule="evenodd"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-gray-100 text-gray-600 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2">
+          <div class="flex items-center mb-4">
+            <img src="/user/images/authnest-logo.png" alt="Authnest Logo" class="h-8 w-auto mr-2">
+            <span class="text-xl font-bold text-gray-800">Authnest</span>
+          </div>
+          <p class="text-sm text-gray-600 mb-4">Social Login Designed for Professionals</p>
+          <div class="flex space-x-4">
+            <a href="https://www.linkedin.com/company/authnest" class="text-gray-600 hover:text-blue-600">
+              <span class="sr-only">LinkedIn</span>
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd"
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                  clip-rule="evenodd" />
+              </svg>
+            </a>
+            <a href="https://x.com/authnest" class="text-gray-600 hover:text-blue-600">
+              <span class="sr-only">Twitter (X)</span>
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a href="mailto:contact@authnest.com" class="text-gray-600 hover:text-blue-600">
+              <span class="sr-only">Email</span>
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="text-left">
+            <h3 class="text-lg font-semibold mb-4">Product</h3>
+            <ul class="space-y-2">
+              <li><a href="#features" class="hover:text-blue-600 transition-colors duration-300">Features</a></li>
+              <li><a href="#faq" class="hover:text-blue-600 transition-colors duration-300">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="text-left">
+            <h3 class="text-lg font-semibold mb-4">Legal</h3>
+            <ul class="space-y-2">
+              <li><a href="/policies/privacy-policy" class="hover:text-blue-600 transition-colors duration-300">Privacy
+                  Policy</a></li>
+              <li><a href="/policies/terms-of-service" class="hover:text-blue-600 transition-colors duration-300">Terms
+                  of Service</a></li>
+              <li><a href="/policies/cookie-policy" class="hover:text-blue-600 transition-colors duration-300">Cookie
+                  Policy</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pt-8 border-t border-gray-200 text-center">
+        <p>&copy; 2024 Authnest. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="emailLoginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+    <div class="bg-white p-8 rounded-lg shadow-xl max-w-md w-full">
+      <h2 id="modalTitle" class="text-2xl font-bold mb-6 text-gray-900">Continue with Email</h2>
+      <form id="emailLoginForm">
+        <div class="mb-4">
+          <input type="email" id="email" name="email" required placeholder="Enter your email address"
+            class="w-full p-2 border rounded text-sm bg-white text-gray-900 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+        <div class="mb-4">
+          <label class="flex items-center">
+            <input type="checkbox" id="termsCheckbox" class="form-checkbox h-4 w-4 text-blue-600" checked>
+            <span class="ml-2 text-sm text-gray-700">I accept the
+              <a href="/policies/terms-of-service" class="text-blue-600 hover:underline" target="_blank">Terms of
+                Service</a> and
+              <a href="/policies/privacy-policy" class="text-blue-600 hover:underline" target="_blank">Privacy
+                Policy</a>
+            </span>
+          </label>
+        </div>
+        <button type="submit" id="sendOtpBtn" disabled
+          class="w-full bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded text-sm font-semibold transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+          Continue
+        </button>
+      </form>
+      <div id="otpSection" class="mt-4 hidden">
+        <input type="text" id="otp" name="otp" placeholder="Enter OTP"
+          class="w-full p-2 border rounded text-sm bg-white text-gray-900 focus:ring-blue-500 focus:border-blue-500 mb-4">
+        <button id="verifyOtpBtn"
+          class="w-full bg-blue-600 text-white hover:bg-blue-700 py-2 px-4 rounded text-sm font-semibold transition duration-300">
+          Verify OTP
+        </button>
+      </div>
+      <div id="resendOtpSection" class="mt-4 hidden">
+        <p id="resendOtpMessage" class="text-sm text-gray-700"></p>
+        <button id="resendOtpBtn" class="text-blue-600 hover:text-blue-800 text-sm font-medium hidden">Resend
+          OTP</button>
+      </div>
+      <p id="emailLoginError" class="mt-4 text-sm text-red-600 hidden"></p>
+    </div>
+  </div>
+
+  <div id="cookieBanner"
+    class="fixed bottom-4 left-4 right-4 bg-gray-800 text-white py-3 px-4 rounded-lg shadow-lg hidden z-50 max-w-4xl mx-auto">
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p class="text-sm">We use cookies to improve your experience. By using our site, you agree to our use of cookies.
+      </p>
+      <button id="acceptCookies"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 ease-in-out w-full sm:w-auto">Accept</button>
+    </div>
+  </div>
+</body>
+
+<script src="/user/user-landing-page.js"></script>
+
+</html>

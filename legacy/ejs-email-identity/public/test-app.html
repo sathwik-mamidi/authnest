@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authnest Test App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .result {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Authnest Test Application</h1>
+
+    <div id="loginSection">
+        <h2>Step 1: Login</h2>
+        <select id="clientType" class="mb-4">
+            <option value="web">Web Client</option>
+            <option value="ios">iOS Client</option>
+            <option value="android">Android Client</option>
+            <option value="desktop">Desktop Client</option>
+        </select>
+        <button onclick="startLogin()">Login with Authnest</button>
+    </div>
+
+    <div id="tokenSection" style="display: none;">
+        <h2>Step 2: Token Information</h2>
+        <div>
+            <h3>Access Token:</h3>
+            <div id="accessToken" class="result"></div>
+
+            <h3>Token Details:</h3>
+            <div id="tokenDetails" class="result"></div>
+
+            <h3>Client Type:</h3>
+            <div id="clientType" class="result"></div>
+
+            <button onclick="getUserInfo()">Get User Info</button>
+            <div id="userInfo" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const config = {
+            clientId: '7b6900741f9cdb58a1bf3499cce38f655ff699ce198325b7',
+            clientSecret: '7de17dd1345730479df7dec8693dfedd6294066d9f1ef54b1b5924e25f20931f',
+            redirectUri: 'http://localhost:4000/test-app.html',
+            authDomain: 'http://localhost:3000'
+        };
+
+        // Generate random state
+        function generateState() {
+            const array = new Uint8Array(16);
+            crypto.getRandomValues(array);
+            return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
+        }
+
+        // Update configuration to use selected client type
+        function getConfig() {
+            return {
+                ...config,
+                clientType: document.getElementById('clientType').value
+            };
+        }
+
+        // Initialize SDK with selected configuration
+        function startLogin() {
+            const sdk = new Authnest(getConfig());
+            sdk.login();
+        }
+
+        // Update callback handling
+        async function handleCallback() {
+            const sdk = new Authnest(getConfig());
+            try {
+                const tokens = await sdk.handleCallback(window.location.href);
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('tokenSection').style.display = 'block';
+                document.getElementById('accessToken').textContent = tokens.access_token;
+                document.getElementById('tokenDetails').textContent = JSON.stringify(tokens, null, 2);
+                document.getElementById('clientType').textContent = tokens.client_type || 'web';
+
+                // Store tokens
+                sessionStorage.setItem('access_token', tokens.access_token);
+                if (tokens.refresh_token) {
+                    sessionStorage.setItem('refresh_token', tokens.refresh_token);
+                }
+
+                // Clean up
+                sessionStorage.removeItem('oauth_state');
+                // Remove code from URL without refreshing
+                window.history.replaceState({}, document.title, window.location.pathname);
+
+            } catch (error) {
+                console.error('Auth error:', error);
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4';
+                errorDiv.textContent = `Authentication failed: ${error.message}`;
+                document.body.insertBefore(errorDiv, document.body.firstChild);
+            }
+        }
+
+        // Get user info
+        async function getUserInfo() {
+            const accessToken = sessionStorage.getItem('access_token');
+            if (!accessToken) {
+                alert('No access token found');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${config.authDomain}/oauth/userinfo`, {
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`
+                    }
+                });
+
+                const userInfo = await response.json();
+                document.getElementById('userInfo').textContent = JSON.stringify(userInfo, null, 2);
+            } catch (error) {
+                console.error('Failed to get user info:', error);
+                alert('Failed to get user info');
+            }
+        }
+
+        // Check for callback on page load
+        handleCallback();
+    </script>
+</body>
+</html>
