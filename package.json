@@ -28,7 +28,7 @@
   "bugs": {
     "url": "https://github.com/sathwik-mamidi/authnest/issues"
   },
-  "homepage": "https://github.com/sathwik-mamidi/authnest#readme",
+  "homepage": "https://authnest.com",
   "dependencies": {
     "express": "^5.2.1",
     "helmet": "^8.2.0"

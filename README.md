@@ -6,6 +6,8 @@ keep app sign-ins and app email separate from their personal inbox, while
 developers got OAuth-style integration, redirect URI controls, app policies, and
 stricter email identity checks.
 
+Live archive: [authnest.com](https://authnest.com)
+
 The live Authnest service was retired on April 2, 2026. This repository is a
 safe public snapshot of the product concept. It does not contain production
 credentials, cloud resources, signing keys, live inboxes, or real user/developer
