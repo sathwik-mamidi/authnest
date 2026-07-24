@@ -12,7 +12,7 @@
     "test": "node --test tests/*.test.js",
     "check": "npm run build:data && npm run check:server && npm run check:static && npm test",
     "check:server": "node --check index.js && node --check src/archive-app.js && node --check src/archive-data.js && node --check src/archive-validation.js && node --check scripts/build-static-data.js && node --check tests/archive-app.test.js",
-    "check:static": "node --check public/app.js && node --check public/archive-data.js",
+    "check:static": "node --check public/app.js && node --check public/archive-data.js && node --check public/posthog.js",
     "deploy:pages": "npx wrangler pages deploy public --project-name authnest",
     "deploy:pages:preview": "npx wrangler pages deploy public --project-name authnest --branch preview"
   },
