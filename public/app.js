@@ -12,6 +12,8 @@ const elements = {
   surfaceGrid: document.querySelector("#surface-grid"),
   timeline: document.querySelector("#timeline"),
   endpointTable: document.querySelector("#endpoint-table"),
+  techList: document.querySelector("#tech-list"),
+  trace: document.querySelector("#demo-trace"),
 };
 
 init();
@@ -22,6 +24,8 @@ async function init() {
     renderArchive(state.archive);
     elements.authForm.addEventListener("submit", handleAuthorizationDemo);
     elements.appSelect.addEventListener("change", renderSelectedPolicy);
+    elements.appSelect.addEventListener("change", resetDemo);
+    elements.emailSelect.addEventListener("change", resetDemo);
     renderSelectedPolicy();
   } catch (error) {
     elements.demoOutput.textContent = JSON.stringify(
@@ -66,6 +70,38 @@ function renderArchive(archive) {
   renderSurfaces(archive.productSurfaces);
   renderTimeline(archive.pivots);
   renderEndpoints(archive.legacyEndpoints);
+  renderTechnicalShape(archive.technicalShape);
+}
+
+function renderTechnicalShape(items) {
+  if (!elements.techList || !Array.isArray(items)) {
+    return;
+  }
+
+  elements.techList.textContent = "";
+
+  for (const item of items) {
+    const entry = document.createElement("li");
+    entry.textContent = item;
+    elements.techList.append(entry);
+  }
+}
+
+// The trace shows which stage of the demo flow passed, failed, or was skipped.
+function setTrace(states) {
+  if (!elements.trace) {
+    return;
+  }
+
+  const steps = elements.trace.querySelectorAll(".trace-step");
+  steps.forEach((step, index) => {
+    step.dataset.state = states[index] || "idle";
+  });
+}
+
+function resetDemo() {
+  setTrace(["idle", "idle", "idle"]);
+  elements.demoOutput.textContent = "Waiting for a demo authorization.";
 }
 
 function renderSelectOptions(select, items, mapItem) {
@@ -165,9 +201,14 @@ function handleAuthorizationDemo(event) {
 
   elements.demoOutput.textContent = "Creating demo authorization code...";
 
+  let passed = 0;
+
   try {
     const authResponse = createDemoAuthorization(app, email);
+    passed = 2;
     const tokenResponse = exchangeDemoCode(authResponse.code, authResponse);
+    setTrace(["ok", "ok", "ok"]);
+    capture("demo_flow_completed");
 
     elements.demoOutput.textContent = JSON.stringify(
       {
@@ -178,6 +219,10 @@ function handleAuthorizationDemo(event) {
       2
     );
   } catch (error) {
+    setTrace(
+      passed === 0 ? ["denied", "skipped", "skipped"] : ["ok", "ok", "denied"]
+    );
+    capture("demo_flow_denied");
     elements.demoOutput.textContent = JSON.stringify(
       {
         status: "error",
@@ -267,4 +312,10 @@ function randomId() {
   }
 
   return Math.random().toString(36).slice(2, 14);
+}
+
+function capture(eventName) {
+  if (window.posthog && typeof window.posthog.capture === "function") {
+    window.posthog.capture(eventName);
+  }
 }
