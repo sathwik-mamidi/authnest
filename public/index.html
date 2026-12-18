@@ -3,134 +3,235 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Authnest Product Archive</title>
+    <title>Authnest Product Archive — A dedicated email identity for every app</title>
     <meta
       name="description"
-      content="A public-safe archive and local demo of Authnest, a retired authentication and app-email identity product."
+      content="Authnest was a sign-in product that gave people a separate email identity for each app and gave developers an OAuth provider with email access policies. The service was retired on April 2, 2026; this is the public archive and browser demo."
     />
     <link rel="canonical" href="https://authnest.com/" />
+    <meta name="theme-color" content="#0a1f1c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Authnest" />
+    <meta property="og:url" content="https://authnest.com/" />
+    <meta property="og:title" content="Authnest — A dedicated email identity for every app" />
+    <meta
+      property="og:description"
+      content="A retired sign-in product, preserved as a public archive with a browser-only OAuth demo and sanitized source."
+    />
+    <meta name="twitter:card" content="summary" />
     <link rel="stylesheet" href="/styles.css" />
     <script src="/posthog.js"></script>
     <script src="/archive-data.js" defer></script>
     <script src="/app.js" defer></script>
   </head>
   <body>
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="Authnest home">Authnest</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#demo">Demo</a>
-        <a href="#system">System</a>
-        <a href="#history">History</a>
-        <a href="#endpoints">Endpoints</a>
-      </nav>
-      <span class="status-pill"><i aria-hidden="true"></i>Retired April 2, 2026</span>
-    </header>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <main>
+    <div class="masthead">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Authnest home">
+          <span class="brand-mark" aria-hidden="true"></span>Authnest
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#idea">Idea</a>
+          <a href="#demo">Demo</a>
+          <a href="#system">System</a>
+          <a href="#history">History</a>
+          <a href="#endpoints">Endpoints</a>
+        </nav>
+        <span class="status-pill"><i aria-hidden="true"></i>Retired April 2, 2026</span>
+      </header>
+
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
-          <p class="eyebrow">Public archive &amp; local demo</p>
+          <p class="eyebrow">Product archive &amp; browser demo</p>
           <h1 id="page-title">
-            A dedicated email<br />
-            identity for every<br />
-            app you sign into.
+            A dedicated email identity for <em>every app</em> you sign into.
           </h1>
-          <p class="lede" id="archive-positioning">
-            Consumer-controlled sign-in for app email identities, developer
-            access policies, and OAuth-style integrations.
+          <p class="lede">
+            Authnest let people sign in to apps with an address that wasn&rsquo;t their personal inbox, and
+            let developers decide which kinds of email identity their app would accept. The service is
+            retired. The idea, a working demo, and the source are kept here.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#demo">Run the demo</a>
-            <a class="btn btn-ghost" href="#history">Read the history</a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/sathwik-mamidi/authnest"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Browse the source</a
+            >
           </div>
         </div>
 
-        <div class="hero-visual" role="presentation">
-          <div class="id-card id-card-back">
-            <span class="id-dot" data-tone="muted"></span>
-            <div class="id-text">
-              <strong>Launchlist</strong>
-              <code>builder@authnest.com</code>
+        <figure class="wallet" aria-label="Illustration of one person holding separate identities for separate apps">
+          <div class="wallet-head">
+            <span class="wallet-avatar" aria-hidden="true">D</span>
+            <div>
+              <strong>Demo User</strong>
+              <span>personal inbox <b>not shared</b></span>
             </div>
+            <span class="wallet-tag">Demo data</span>
           </div>
-          <div class="id-card id-card-front">
-            <span class="id-dot" data-tone="live"></span>
-            <div class="id-text">
-              <strong>Workboard CRM</strong>
+          <ul class="wallet-rows">
+            <li>
+              <span class="wallet-app">Workboard CRM</span>
               <code>sathwik@authnest.com</code>
-            </div>
-            <span class="id-badge">Verified</span>
-          </div>
-        </div>
+              <span class="chip chip-ok">Allowed</span>
+            </li>
+            <li>
+              <span class="wallet-app">Launchlist</span>
+              <code>builder@authnest.com</code>
+              <span class="chip chip-ok">Allowed</span>
+            </li>
+            <li class="is-blocked">
+              <span class="wallet-app">Workboard CRM</span>
+              <code>builder@authnest.com</code>
+              <span class="chip chip-no">Blocked by policy</span>
+            </li>
+          </ul>
+          <figcaption>
+            Each app sees only the identity you pick for it. Each app&rsquo;s policy decides what it accepts.
+          </figcaption>
+        </figure>
       </section>
 
       <section class="metrics" aria-label="Project status">
         <div>
-          <span>Repository mode</span>
-          <strong>Archive demo</strong>
-        </div>
-        <div>
-          <span>Runtime</span>
-          <strong>No production services</strong>
-        </div>
-        <div>
-          <span>Legacy traffic</span>
+          <span>Service</span>
           <strong>Retired</strong>
+        </div>
+        <div>
+          <span>This site</span>
+          <strong>Static archive</strong>
+        </div>
+        <div>
+          <span>Old OAuth and API routes</span>
+          <strong>Switched off</strong>
+        </div>
+        <div>
+          <span>Real user data here</span>
+          <strong>None</strong>
+        </div>
+      </section>
+    </div>
+
+    <main id="main">
+      <section id="idea" class="section" aria-labelledby="idea-title">
+        <div class="section-title">
+          <span class="index">01</span>
+          <div>
+            <p class="eyebrow">The idea</p>
+            <h2 id="idea-title">One sign-in, seen from both sides</h2>
+          </div>
+        </div>
+        <p class="section-lede" id="archive-positioning">
+          Authnest explored consumer-controlled sign-in: users could keep app logins and app email separate
+          from their personal inbox, while developers got OAuth-style integration and stricter email access
+          policies.
+        </p>
+        <div class="sides">
+          <article class="side">
+            <h3>For the person signing in</h3>
+            <ul>
+              <li>A separate <code>@authnest.com</code>-style address for app sign-ups.</li>
+              <li>Choose which identity each app receives.</li>
+              <li>See which apps were authorized, and when you logged in.</li>
+              <li>A verified backup email for recovery.</li>
+            </ul>
+          </article>
+          <article class="side">
+            <h3>For the developer</h3>
+            <ul>
+              <li>A standard OAuth 2.0 authorization-code flow with OpenID Connect claims.</li>
+              <li>Apps, clients, redirect URIs, scopes and profile fields in one console.</li>
+              <li>Email policies: allow or block domains, and filter disposable addresses.</li>
+              <li>Token introspection, revocation and published signing keys.</li>
+            </ul>
+          </article>
         </div>
       </section>
 
-      <section id="demo" class="demo-layout" aria-labelledby="demo-title">
-        <div class="panel">
-          <div class="section-title">
-            <span class="index">01</span>
-            <div>
-              <p class="eyebrow">OAuth representation</p>
-              <h2 id="demo-title">Authorization demo</h2>
-            </div>
+      <section id="demo" class="section" aria-labelledby="demo-title">
+        <div class="section-title">
+          <span class="index">02</span>
+          <div>
+            <p class="eyebrow">Browser-only representation</p>
+            <h2 id="demo-title">Try the authorization flow</h2>
           </div>
-          <form id="auth-form" class="form-grid">
-            <label>
-              App
-              <select id="app-select" name="app"></select>
-            </label>
-            <label>
-              User identity
-              <select id="email-select" name="email"></select>
-            </label>
-            <button type="submit">Run demo flow</button>
-          </form>
-          <div class="policy" id="policy-output" aria-live="polite"></div>
         </div>
+        <p class="section-lede">
+          Pick an app and an identity. The demo checks the app&rsquo;s policy, issues a pretend authorization
+          code, and exchanges it for pretend tokens. Everything runs in this page &mdash; nothing is sent
+          anywhere, and none of the values are real credentials.
+        </p>
 
-        <div class="panel output-panel">
-          <div class="section-title">
-            <span class="index">&rarr;</span>
-            <div>
-              <p class="eyebrow">Demo response</p>
-              <h2>Token exchange</h2>
+        <div class="demo-layout">
+          <div class="panel">
+            <form id="auth-form" class="form-grid">
+              <label>
+                <span>App</span>
+                <select id="app-select" name="app"></select>
+              </label>
+              <label>
+                <span>User identity</span>
+                <select id="email-select" name="email"></select>
+              </label>
+              <div class="policy">
+                <span class="policy-label">This app&rsquo;s policy</span>
+                <p id="policy-output" aria-live="polite"></p>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Run demo flow</button>
+            </form>
+            <p class="hint">Tip: try the side-project identity with Workboard CRM to see a policy refusal.</p>
+          </div>
+
+          <div class="panel output-panel">
+            <ol class="trace" id="demo-trace" aria-live="polite">
+              <li class="trace-step" data-state="idle">
+                <span class="trace-dot" aria-hidden="true"></span>
+                <div><strong>Policy check</strong><span>Does this app accept this identity?</span></div>
+              </li>
+              <li class="trace-step" data-state="idle">
+                <span class="trace-dot" aria-hidden="true"></span>
+                <div><strong>Authorization code</strong><span>Single-use, returned on the redirect URI.</span></div>
+              </li>
+              <li class="trace-step" data-state="idle">
+                <span class="trace-dot" aria-hidden="true"></span>
+                <div><strong>Token exchange</strong><span>Access, ID and refresh tokens, plus user claims.</span></div>
+              </li>
+            </ol>
+            <div class="response">
+              <span class="response-label">Demo response</span>
+              <pre id="demo-output" tabindex="0">Waiting for a demo authorization.</pre>
             </div>
           </div>
-          <pre id="demo-output" tabindex="0">Waiting for a demo authorization.</pre>
         </div>
       </section>
 
       <section id="system" class="section" aria-labelledby="system-title">
         <div class="section-title">
-          <span class="index">02</span>
+          <span class="index">03</span>
           <div>
             <p class="eyebrow">Product surfaces</p>
             <h2 id="system-title">What Authnest contained</h2>
           </div>
         </div>
         <div class="surface-grid" id="surface-grid"></div>
+
+        <div class="built">
+          <h3>How it was built</h3>
+          <ul id="tech-list" class="tech-list"></ul>
+        </div>
       </section>
 
       <section id="history" class="section" aria-labelledby="history-title">
         <div class="section-title">
-          <span class="index">03</span>
+          <span class="index">04</span>
           <div>
             <p class="eyebrow">Project evolution</p>
-            <h2 id="history-title">Pivots preserved in this archive</h2>
+            <h2 id="history-title">Two product shapes, then an archive</h2>
           </div>
         </div>
         <div class="timeline" id="timeline"></div>
@@ -138,12 +239,16 @@
 
       <section id="endpoints" class="section" aria-labelledby="endpoint-title">
         <div class="section-title">
-          <span class="index">04</span>
+          <span class="index">05</span>
           <div>
             <p class="eyebrow">Retired API shape</p>
             <h2 id="endpoint-title">Representative endpoints</h2>
           </div>
         </div>
+        <p class="section-lede">
+          These paths described the live provider. None of them answer on this site. The local archive
+          server in the repository returns <code>410 Gone</code> for them.
+        </p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -159,13 +264,21 @@
       </section>
 
       <section class="notice" aria-labelledby="notice-title">
-        <h2 id="notice-title">Publication note</h2>
-        <p>
-          This repository is a safe archive of the project idea. It does not
-          include live Authnest credentials, inbox data, developer customer data,
-          cloud resources, production signing keys, or the original live
-          runtime.
-        </p>
+        <div>
+          <h2 id="notice-title">What this archive leaves out</h2>
+          <p>
+            This repository is a safe archive of the project idea. It does not include live Authnest
+            credentials, inbox data, developer customer data, cloud resources, production signing keys, or
+            the original live runtime.
+          </p>
+        </div>
+        <a
+          class="btn btn-ghost"
+          href="https://github.com/sathwik-mamidi/authnest"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Read the repository</a
+        >
       </section>
     </main>
 
@@ -174,7 +287,10 @@
         <span>Authnest</span>
         <span>Public archive &middot; not a live service</span>
       </div>
-      <a class="site-footer-credit" href="https://sathwikmamidi.com" target="_blank" rel="noopener noreferrer">Built by Sathwik Mamidi</a>
+      <div class="site-footer-links">
+        <a href="https://github.com/sathwik-mamidi/authnest" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="site-footer-credit" href="https://sathwikmamidi.com" target="_blank" rel="noopener noreferrer">Built by Sathwik Mamidi</a>
+      </div>
     </footer>
   </body>
 </html>
